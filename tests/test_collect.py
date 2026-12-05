@@ -4,7 +4,7 @@ from datetime import date
 import pandas as pd
 import pytest
 
-from mdr import collect, events, kr, market, news, us
+from mdr import collect, events, issues, kr, market, news, us
 from mdr.collect import build_raw, main
 from mdr.config import load_config
 from mdr.schema import validate_raw
@@ -63,12 +63,15 @@ def fakes(monkeypatch, tmp_path):
         return {s["ticker"]: [] for s in stocks}
 
     monkeypatch.setattr(news, "collect_news", collect_news)
+    monkeypatch.setattr(issues, "collect_issues", lambda cfg, now: [
+        {"title": "금리 동결", "url": "https://a.example/1", "source": "가신문", "lang": "ko", "published": "2026-12-08T05:00:00+09:00"}])
     return state
 
 
 def test_raw_has_all_top_level_keys(fakes, tmp_path):
     raw = build_raw(TODAY, CFG, None, tmp_path)
-    assert set(raw) == {"date", "generated_at", "temperature", "us", "kr", "semis", "calendar", "news"}
+    assert set(raw) == {"date", "generated_at", "temperature", "us", "kr", "semis", "calendar", "news", "issues"}
+    assert raw["issues"][0]["url"] == "https://a.example/1"
     assert validate_raw(raw) == []
     assert raw["date"] == "2026-12-08" and raw["us"]["session_date"] == "2026-12-07"
     assert [s["ticker"] for s in raw["us"]["movers"]] == ["DOWN", "NVDA"]
@@ -196,3 +199,12 @@ def test_closed_market_indexes_have_no_change(fakes, tmp_path, monkeypatch):
     temp = {t["key"]: t for t in build_raw(TODAY, CFG, prev, tmp_path)["temperature"]}
     assert temp["sox"]["change_pct"] is None and temp["sox"]["value"] == 5000.0
     assert temp["kospi"]["change_pct"] == 3.0
+
+
+def test_issue_feed_failure_leaves_empty_list_and_report_goes_on(fakes, tmp_path, monkeypatch):
+    def boom(cfg, now):
+        raise RuntimeError("feed parser blew up")
+
+    monkeypatch.setattr(issues, "collect_issues", boom)
+    raw = build_raw(TODAY, CFG, None, tmp_path)
+    assert raw["issues"] == [] and raw["us"]["movers"] and validate_raw(raw) == []

@@ -79,6 +79,12 @@ def sample_raw(kr_closed: bool = False) -> dict:
             "005930": [{"title": "삼성전자 자사주 매입", "url": "https://example.com/news/sec1",
                         "source": "예시일보", "published": "2025-12-31T18:00:00+09:00"}],
         },
+        "issues": [
+            {"title": "한은, 기준금리 동결", "url": "https://example.com/issue/rate", "source": "예시경제",
+             "lang": "ko", "published": "2026-01-01T05:30:00+09:00"},
+            {"title": "Chip export rules tightened", "url": "https://example.com/issue/chips", "source": "Example Wire",
+             "lang": "en", "published": "2026-01-01T03:10:00+09:00"},
+        ],
     }
 
 

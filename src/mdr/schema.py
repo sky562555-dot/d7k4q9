@@ -131,6 +131,16 @@ def validate_raw(raw) -> list[str]:
             for item in items:
                 if not isinstance(item, dict) or not _is_https(item.get("url")) or not item.get("title"):
                     problems.append(f"news {ticker}: 제목이 없거나 https 주소가 아님")
+
+    if "issues" in raw:  # 예전 raw.json에는 없다
+        if not isinstance(raw["issues"], list):
+            problems.append("issues: 목록이 아님")
+        else:
+            for item in raw["issues"]:
+                if (not isinstance(item, dict) or not _is_https(item.get("url"))
+                        or not isinstance(item.get("title"), str) or not item["title"].strip()
+                        or not isinstance(item.get("source"), str)):
+                    problems.append("issues: 제목·언론사가 없거나 https 주소가 아님")
     return problems
 
 

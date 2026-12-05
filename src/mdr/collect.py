@@ -7,12 +7,12 @@ from __future__ import annotations
 import argparse
 import os
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import pandas as pd
 
-from mdr import events, kr, market, news, screen, us
+from mdr import events, issues, kr, market, news, screen, us
 from mdr.config import load_calendar, load_config
 from mdr.days import data_dir, is_report_day, now_kst_iso, previous_report_date, today_kst
 from mdr.merge import read_json, write_json
@@ -122,6 +122,13 @@ def build_raw(today: date, cfg: dict, prev_raw: dict | None, root: Path = Path("
     if kr_watch:
         all_news.update(news.collect_news(kr_watch, kr_session, limit))
 
+    # 이슈 후보: 실패해도 보고서는 그대로 나간다
+    try:
+        issue_items = issues.collect_issues(cfg, datetime.now(timezone.utc))
+    except Exception as exc:
+        print(f"[issues] 수집 실패: {type(exc).__name__}")
+        issue_items = []
+
     _fix_lagging_indexes(temperature, us_session, kr_session, us_closed, kr_closed)
     sox = None if us_closed else next((t["change_pct"] for t in temperature if t["key"] == "sox"), None)
     fallback_day = previous_report_date(today).isoformat()
@@ -142,6 +149,7 @@ def build_raw(today: date, cfg: dict, prev_raw: dict | None, root: Path = Path("
         "semis": {"index_change_pct": sox, "stocks": us_semis + kr_semis},
         "calendar": load_calendar(today, path=REPO_CALENDAR),
         "news": all_news,
+        "issues": issue_items,
     }
 
 
@@ -175,7 +183,7 @@ def main(argv: list[str] | None = None) -> int:
     out = data_dir(today, root) / "raw.json"
     write_json(out, raw)
     print(f"{out} 저장: 미국 {len(raw['us']['movers'])}종목, 한국 {len(raw['kr']['movers'])}종목, "
-          f"한국 출처 {raw['kr']['source']}, 뉴스 {sum(len(v) for v in raw['news'].values())}건")
+          f"한국 출처 {raw['kr']['source']}, 뉴스 {sum(len(v) for v in raw['news'].values())}건, 이슈 후보 {len(raw['issues'])}건")
     return 0
 
 

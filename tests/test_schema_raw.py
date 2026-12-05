@@ -64,3 +64,18 @@ def test_session_on_or_after_report_date_is_rejected():
     raw = sample_raw()
     raw["us"]["session_date"] = raw["date"]
     assert any("session_date" in p for p in validate_raw(raw))
+
+
+def test_issues_are_optional_but_checked_when_present():
+    raw = sample_raw()
+    assert raw["issues"] and validate_raw(raw) == []
+    del raw["issues"]
+    assert validate_raw(raw) == []                     # 예전 raw.json
+    raw["issues"] = "없음"
+    assert any("issues" in p for p in validate_raw(raw))
+    for bad in ({"title": "", "url": "https://a.example/1", "source": "가"},
+                {"title": "제목", "url": "http://a.example/1", "source": "가"},
+                {"title": "제목", "url": "https://a.example/1"},
+                "글"):
+        raw["issues"] = [bad]
+        assert any("issues" in p for p in validate_raw(raw)), bad

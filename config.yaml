@@ -41,3 +41,18 @@ us_extra:             # S&P500 밖의 주요 나스닥·반도체 종목: 기호
   - [AZN, "AstraZeneca", "헬스케어"]
 news:
   per_ticker: 3
+issues:               # 그날의 큰 뉴스 후보(제목·링크만 모은다)
+  max_items: 80
+  per_feed: 12
+  hours: 24
+issue_feeds:          # 이름, RSS 주소, 언어. robots.txt가 Claude-User를 막는 곳은 넣지 않는다
+  - ["한국경제", "https://www.hankyung.com/feed/economy", ko]
+  - ["한국경제", "https://www.hankyung.com/feed/finance", ko]
+  - ["매일경제", "https://www.mk.co.kr/rss/30100041/", ko]
+  - ["매일경제", "https://www.mk.co.kr/rss/50200011/", ko]
+  - ["전자신문", "https://rss.etnews.com/Section901.xml", ko]
+  - ["Korea Herald", "https://www.koreaherald.com/rss/kh_Business", en]
+  - ["BBC", "https://feeds.bbci.co.uk/news/business/rss.xml", en]
+  - ["Investing.com", "https://www.investing.com/rss/news_25.rss", en]
+  - ["TechCrunch", "https://techcrunch.com/feed/", en]
+  - ["Fortune", "https://fortune.com/feed/", en]
