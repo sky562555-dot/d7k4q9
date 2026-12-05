@@ -1,4 +1,4 @@
-"""GitHub 서버에서 자료 출처 세 곳에 접속되는지 시험한다. 결과를 표준 출력에 찍는다."""
+"""GitHub 서버에서 자료 출처 세 곳에 접속되는지 시험한다. 결과는 SPIKE_RESULT.txt에 남는다."""
 from __future__ import annotations
 
 import io
