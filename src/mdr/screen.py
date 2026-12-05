@@ -8,8 +8,8 @@ import pandas as pd
 STOCK_KEYS = ["ticker", "name", "market", "sector", "close", "change_pct", "volume", "volume_ratio", "flags"]
 
 
-def flag_stocks(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
-    """flags와 volume_ratio 열을 붙이고, flags가 빈 행은 뺀다. 움직임이 큰 순으로 정렬한다."""
+def annotate(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """flags와 volume_ratio 열을 붙인다. 행은 빼지 않는다."""
     out = df.copy().reset_index(drop=True)
     change = pd.to_numeric(out["change_pct"], errors="coerce")
     volume = pd.to_numeric(out["volume"], errors="coerce")
@@ -32,9 +32,15 @@ def flag_stocks(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
         ("low_52w", (close <= pd.to_numeric(out["low_52w"], errors="coerce")).to_numpy()),
     ]
     out["flags"] = [[name for name, mask in checks if mask[i]] for i in range(len(out))]
+    return out
 
+
+def flag_stocks(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """annotate 뒤 flags가 빈 행을 빼고, 움직임이 큰 순으로 정렬한다."""
+    out = annotate(df, cfg)
     out = out[out["flags"].map(len) > 0]
-    order = change.loc[out.index].abs().sort_values(ascending=False, kind="stable").index
+    change = pd.to_numeric(out["change_pct"], errors="coerce")
+    order = change.abs().sort_values(ascending=False, kind="stable").index
     return out.loc[order].reset_index(drop=True)
 
 

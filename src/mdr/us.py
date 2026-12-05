@@ -52,38 +52,54 @@ def yf_download(tickers: list[str], period: str) -> pd.DataFrame:
 
 
 def _find_table(html: str, symbol_col: str) -> pd.DataFrame:
-    for table in pd.read_html(io.StringIO(html)):
+    try:
+        tables = pd.read_html(io.StringIO(html))
+    except ValueError:  # 표가 하나도 없음
+        tables = []
+    for table in tables:
         if symbol_col in table.columns:
             return table
     raise ValueError(f"'{symbol_col}' 열이 있는 표를 찾지 못함")
 
 
-def parse_universe(sp_html: str, ndx_html: str) -> pd.DataFrame:
-    """두 위키 표를 합쳐 ticker, name, sector 표로 만든다. S&P500 쪽 이름을 우선한다."""
+def parse_universe(sp_html: str, ndx_html: str | None = None, extra: list | None = None) -> pd.DataFrame:
+    """ticker, name, sector 표. S&P500 표는 필수, 나스닥100 표는 있으면 합친다.
+
+    extra는 [기호, 이름, 섹터] 목록(설정의 us_extra). 먼저 나온 이름을 우선한다.
+    """
     sp = _find_table(sp_html, "Symbol").rename(
         columns={"Symbol": "ticker", "Security": "name", "GICS Sector": "sector"}
     )
-    ndx = _find_table(ndx_html, "Ticker").rename(columns={"Ticker": "ticker", "Company": "name"})
-    for col in ("GICS Sector", "ICB Industry", "Sector"):
-        if col in ndx.columns:
-            ndx = ndx.rename(columns={col: "sector"})
-            break
-    if "sector" not in ndx.columns:
-        ndx["sector"] = ""
-    both = pd.concat([sp[["ticker", "name", "sector"]], ndx[["ticker", "name", "sector"]]], ignore_index=True)
+    parts = [sp[["ticker", "name", "sector"]]]
+    try:
+        ndx = _find_table(ndx_html or "", "Ticker").rename(columns={"Ticker": "ticker", "Company": "name"})
+        for col in ("GICS Sector", "ICB Industry", "Sector"):
+            if col in ndx.columns:
+                ndx = ndx.rename(columns={col: "sector"})
+                break
+        if "sector" not in ndx.columns:
+            ndx["sector"] = ""
+        parts.append(ndx[["ticker", "name", "sector"]])
+    except ValueError:
+        pass  # 위키 쪽에서 구성 종목 표가 빠진 경우: S&P500과 extra만 쓴다
+    if extra:
+        parts.append(pd.DataFrame([list(row)[:3] for row in extra], columns=["ticker", "name", "sector"]))
+    both = pd.concat(parts, ignore_index=True)
     both["ticker"] = both["ticker"].astype(str).str.strip().str.replace(".", "-", regex=False)
-    both["sector"] = both["sector"].fillna("").map(lambda s: SECTOR_KO.get(str(s), str(s)))
+    both["sector"] = both["sector"].fillna("").map(lambda v: SECTOR_KO.get(str(v), str(v)))
     return both.drop_duplicates("ticker", keep="first").reset_index(drop=True)
 
 
-def us_universe() -> pd.DataFrame:
+def us_universe(cfg: dict | None = None) -> pd.DataFrame:
     import requests
 
     sp = requests.get(SP500_URL, headers=UA, timeout=30)
-    ndx = requests.get(NDX_URL, headers=UA, timeout=30)
     sp.raise_for_status()
-    ndx.raise_for_status()
-    return parse_universe(sp.text, ndx.text)
+    try:
+        ndx_html = requests.get(NDX_URL, headers=UA, timeout=30).text
+    except requests.RequestException:
+        ndx_html = None
+    return parse_universe(sp.text, ndx_html, (cfg or {}).get("us_extra"))
 
 
 def summarize(data: pd.DataFrame, ticker: str) -> dict | None:

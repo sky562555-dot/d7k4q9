@@ -32,5 +32,12 @@ us_sectors:            # 이름, ETF
 semis:
   us: [NVDA, AMD, AVGO, TSM, ASML, MU, INTC, QCOM, AMAT, LRCX, KLAC, TXN]
   kr: ["005930", "000660", "042700", "000990", "058470"]
+us_extra:             # S&P500 밖의 주요 나스닥·반도체 종목: 기호, 이름, 섹터
+  - [ASML, "ASML Holding", "기술"]
+  - [TSM, "Taiwan Semiconductor", "기술"]
+  - [ARM, "Arm Holdings", "기술"]
+  - [PDD, "PDD Holdings", "임의소비재"]
+  - [MELI, "MercadoLibre", "임의소비재"]
+  - [AZN, "AstraZeneca", "헬스케어"]
 news:
   per_ticker: 3

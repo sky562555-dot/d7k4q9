@@ -108,3 +108,16 @@ def test_universe_merges_dedupes_and_fixes_symbols():
     assert uni.set_index("ticker").loc["NVDA", "name"] == "Nvidia"
     assert uni.set_index("ticker").loc["BRK-B", "sector"] == "금융"
     assert uni.set_index("ticker").loc["ASML", "sector"] == "기술"
+
+
+def test_universe_survives_missing_nasdaq_table_and_adds_extras():
+    extra = [["ASML", "ASML Holding", "기술"], ["NVDA", "중복", "기술"], ["TSM", "Taiwan Semiconductor", "기술"]]
+    uni = parse_universe(SP_HTML, "<html><table><tr><th>Year</th></tr><tr><td>2026</td></tr></table></html>", extra)
+    assert list(uni.ticker) == ["BRK-B", "NVDA", "ASML", "TSM"]
+    assert uni.set_index("ticker").loc["NVDA", "name"] == "Nvidia"
+    assert uni.set_index("ticker").loc["TSM", "sector"] == "기술"
+
+
+def test_universe_requires_sp500_table():
+    with pytest.raises(ValueError):
+        parse_universe("<html><table><tr><th>Year</th></tr><tr><td>1</td></tr></table></html>", NDX_HTML)
