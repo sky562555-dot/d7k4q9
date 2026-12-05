@@ -1,0 +1,86 @@
+from datetime import date
+
+import pytest
+
+from helpers import sample_commentary, sample_raw
+from mdr import mailer
+from mdr.mailer import build_alert_message, build_report_message, parse_recipients, send
+from mdr.merge import build_report
+
+URL = "https://example.github.io/repo/"
+REPORT = build_report(sample_raw(), sample_commentary())
+
+
+def body(msg):
+    return msg.get_body(preferencelist=("plain",)).get_content()
+
+
+@pytest.fixture
+def xlsx(tmp_path):
+    p = tmp_path / "r.xlsx"
+    p.write_bytes(b"PK\x03\x04fake")
+    return p
+
+
+@pytest.mark.parametrize("raw, expected", [
+    ("a@x.com, b@x.com,", ["me@x.com", "a@x.com", "b@x.com"]),
+    (" a@x.com ;b@x.com\n", ["me@x.com", "a@x.com", "b@x.com"]),
+    ("a@x.com,A@x.com,me@x.com", ["me@x.com", "a@x.com"]),
+    ("", ["me@x.com"]),
+    (None, ["me@x.com"]),
+    ("not-an-address", ["me@x.com"]),
+    ("a@x.com\nb@x.com", ["me@x.com", "a@x.com", "b@x.com"]),
+])
+def test_parse_recipients(raw, expected):
+    assert parse_recipients(raw, "me@x.com") == expected
+
+
+def test_recipients_never_in_headers(xlsx):
+    msg = build_report_message(REPORT, xlsx, "me@x.com", URL)
+    assert msg["To"] == "me@x.com" and msg["Bcc"] is None and msg["Cc"] is None
+    assert msg["From"] == "me@x.com"
+
+
+def test_report_message_parts(xlsx):
+    msg = build_report_message(REPORT, xlsx, "me@x.com", URL)
+    assert msg["Subject"] == "[시장 일일 보고서] 2026-01-01"
+    assert [a.get_filename() for a in msg.iter_attachments()] == ["시장일일보고서_2026-01-01.xlsx"]
+    text = body(msg)
+    assert URL + "?date=2026-01-01" in text
+    assert "미국 기술주 강세" in text and "S&P500" in text
+    assert "투자 판단은 본인 책임이며, 이 자료는 정보 제공용입니다." in text
+
+
+def test_send_passes_bcc_to_smtp_only(monkeypatch, xlsx):
+    calls = {}
+
+    class FakeSMTP:
+        def __init__(self, host, port, **kw):
+            calls["addr"] = (host, port)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def login(self, user, password):
+            calls["login"] = (user, password)
+
+        def send_message(self, msg, to_addrs=None):
+            calls["to"] = to_addrs
+            calls["headers"] = dict(msg.items())
+
+    monkeypatch.setattr(mailer.smtplib, "SMTP_SSL", FakeSMTP)
+    msg = build_report_message(REPORT, xlsx, "me@x.com", URL)
+    send(msg, ["me@x.com", "a@x.com"], "me@x.com", "pw")
+    assert calls["addr"] == ("smtp.gmail.com", 465) and calls["login"] == ("me@x.com", "pw")
+    assert calls["to"] == ["me@x.com", "a@x.com"]
+    assert "a@x.com" not in str(calls["headers"])
+
+
+def test_alert_message():
+    m = build_alert_message(date(2026, 12, 8), "글쓰기 미실행", "me@x.com")
+    assert m["Subject"] == "[시장 일일 보고서] 2026-12-08 보고서 없음"
+    assert "글쓰기 미실행" in body(m) and "오늘 보고서는 발행되지 않았습니다." in body(m)
+    assert m["To"] == "me@x.com"
