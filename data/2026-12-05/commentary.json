@@ -1,0 +1,803 @@
+{
+ "date": "2026-12-05",
+ "model": "claude-sonnet-5-5",
+ "headline": [
+  "미국 나스닥 -2.37%, 반도체지수 -6.40% 급락",
+  "코스피 -5.01%, 코스닥 -5.92% 동반 급락",
+  "오픈AI 매출 부진 보도에 AI주 매도, VIX 상승"
+ ],
+ "us_summary": "4일 미국 증시는 나스닥이 -2.37%, S&P500이 -1.47%로 내렸다. 기술 섹터가 -3.76%로 가장 약했고 필라델피아 반도체 지수는 -6.40%였다. 오픈AI의 매출이 목표에 못 미친다는 보도가 AI 관련주 매도로 이어진 것으로 보인다. 헬스케어(+1.57%)와 부동산(+1.07%) 등 방어적인 업종은 올랐다.",
+ "kr_summary": "코스피는 -5.01% 내린 5,241.55, 코스닥은 -5.92% 내린 711.39로 마감했다. 오픈AI 우려로 반도체와 로봇, 전력기기주가 크게 내렸고 전기·전자 업종은 -6.33%였다. 외국인은 SK하이닉스를 7,661억 원 순매도했고, 기관은 삼성전자를 3,748억 원 순매수했다. 코스닥에서는 매도 사이드카(프로그램 매도를 잠시 멈추는 제도)가 나왔다는 보도도 있었다.",
+ "semis_summary": "필라델피아 반도체 지수는 -6.40%로 크게 내렸다. 엔비디아 -7.81%, AMD -8.01%, 브로드컴 -7.82% 등 AI 반도체주가 큰 폭으로 하락했고 램리서치와 어플라이드머티어리얼즈 같은 장비주도 약했다. 한국에서도 삼성전자가 -6.07%, SK하이닉스가 -6.28% 내렸다.",
+ "institutions_summary": "오늘 확인된 투자의견 변경이 없습니다.",
+ "reasons": {
+  "ARM": {
+   "text": "오픈AI의 매출이 목표에 못 미친다는 보도가 AI 반도체 설계 업체들에 부담을 준 것으로 보인다.",
+   "sources": [
+    "https://www.fool.com/investing/2026/12/04/why-arm-holdings-stock-was-falling-today/",
+    "https://finance.yahoo.com/technology/ai/articles/arm-holdings-stocks-tumble-9-183452347.html"
+   ]
+  },
+  "COHR": {
+   "text": "오픈AI 매출 부진 보도의 영향으로 AI용 광통신 부품주가 함께 내린 것으로 풀이된다.",
+   "sources": [
+    "https://www.tikr.com/blog/coherent-sinks-7-astera-labs-down-7-as-openai-revenue-shortfall-report-hits-ai-optics?ref=yahoofinance&tlnk=yf-261204-mq5p268p"
+   ]
+  },
+  "ORCL": {
+   "text": "오픈AI의 성장 목표 부진 소식이 오라클의 AI 투자 기대에 부담이 된 것으로 보이며, 52주 신저가를 기록했다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/priced-trouble-says-investor-oracle-224020118.html",
+    "https://www.fool.com/investing/2026/12/04/openai-is-missing-its-growth-target-that-could-be-terrible-news-for-oracle-stock/"
+   ]
+  },
+  "FTNT": {
+   "text": "보안주가 강세를 보인 가운데 빌링(청구액) 증가 기대가 나온 영향으로 보인다.",
+   "sources": [
+    "https://www.barrons.com/articles/fortinet-stock-price-cybersecurity-analyst-b2f1058e?siteid=yhoof2&yptr=yahoo",
+    "https://www.fool.com/investing/2026/12/04/why-cybersecurity-stocks-surged-thursday-and-why-the-premium-may-be-worth-it/"
+   ]
+  },
+  "MPWR": {
+   "text": "AI 반도체주 전반이 오픈AI 매출 보도로 흔들린 영향을 받은 것으로 보인다.",
+   "sources": [
+    "https://www.tikr.com/blog/intel-sinks-6-as-report-that-openai-missed-its-revenue-target-hits-ai-chip-stocks?ref=yahoofinance&tlnk=yf-261204-9m6c98hx"
+   ]
+  },
+  "AMD": {
+   "text": "오픈AI 매출 목표 미달 보도로 AI 반도체주 전반이 약세를 보인 흐름에 휩쓸린 것으로 보인다.",
+   "sources": [
+    "https://www.fool.com/investing/2026/12/04/openai-is-reportedly-20-behind-its-revenue-target-here-s-the-stock-with-the-most-to-lose/",
+    "https://finance.yahoo.com/video/openais-miss-exposes-the-ai-trades-concentration-problem-221148274.html"
+   ]
+  },
+  "AVGO": {
+   "text": "AI 반도체주 약세 속에 시장 평균보다 더 크게 내렸다는 분석 글이 나왔다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-nvda-dives-over-225209736.html",
+    "https://finance.yahoo.com/markets/stocks/articles/heres-why-broadcom-inc-avgo-214503218.html"
+   ]
+  },
+  "NVDA": {
+   "text": "엔비디아 CEO의 조사 증언 관련 보도가 나왔으나 오늘 낙폭과 직접 연결되는지는 불분명하다. AI 반도체 전반의 약세 영향으로 보인다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/article/jensen-huang-said-i-do-not-recall-138-times-in-nvidia-spy-probe-testimony-002608945.html"
+   ]
+  },
+  "FLEX": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "TER": {
+   "text": "반도체 검사장비 업체로, 제목만으로는 오늘 하락의 직접 이유를 알기 어렵고 반도체 전반의 약세 영향으로 보인다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/teradyne-overvalued-21-34x-p-132400163.html"
+   ]
+  },
+  "AKAM": {
+   "text": "앤트로픽과의 계약으로 AI 관련주로 주목받은 점이 상승 배경으로 보인다.",
+   "sources": [
+    "https://www.barrons.com/articles/akamai-stock-anthropic-ai-encryption-c43b46cd?siteid=yhoof2&yptr=yahoo"
+   ]
+  },
+  "INTC": {
+   "text": "AI 반도체주 약세 속에 인텔도 시장 평균보다 크게 내렸다는 분석이 나왔다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/why-intel-intc-dipped-more-214503853.html"
+   ]
+  },
+  "ON": {
+   "text": "AI 데이터센터 매출 기대 기사가 있었으나, 반도체주 전반의 약세 영향으로 내린 것으로 보인다.",
+   "sources": [
+    "https://www.marketbeat.com/instant-alerts/event-onsemi-sees-ai-data-center-revenue-doubling-again-in-2027-as-demand-holds-firm-2026-12-04/?utm_source=yahoofinance&utm_medium=yahoofinance"
+   ]
+  },
+  "LRCX": {
+   "text": "반도체 장비주가 AI 관련주 매도에 함께 휩쓸린 것으로 보인다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/why-lam-research-lrcx-dipped-214504556.html",
+    "https://finance.yahoo.com/markets/stocks/articles/lam-research-stocks-drop-6-190152349.html"
+   ]
+  },
+  "VRT": {
+   "text": "같은 전력 관련주인 GE버노바의 하락 소식이 전해진 날로, 전력 설비주에 매도세가 퍼진 것으로 풀이된다.",
+   "sources": [
+    "https://www.tikr.com/blog/ge-vernova-sinks-7-on-redburn-downgrade-analyst-sees-substantial-oversupply?ref=yahoofinance&tlnk=yf-261204-72x55m2p"
+   ]
+  },
+  "GEV": {
+   "text": "증권사 레드번이 가스터빈 공급 과잉을 경고하며 투자의견을 내린 것이 부담이 됐다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/ge-vernova-stocks-drop-6-185325867.html",
+    "https://www.tikr.com/blog/ge-vernova-sinks-7-on-redburn-downgrade-analyst-sees-substantial-oversupply?ref=yahoofinance&tlnk=yf-261204-72x55m2p",
+    "https://www.barrons.com/articles/ge-vernova-stock-redburn-downgrade-price-target-17db2f18?siteid=yhoof2&yptr=yahoo"
+   ]
+  },
+  "STX": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "AMAT": {
+   "text": "역대 최대 연간 실적에도 오픈AI 매출 부진 보도로 반도체 장비주가 내린 것으로 보인다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/applied-materials-stocks-fall-6-185910199.html",
+    "https://www.tikr.com/blog/applied-materials-sinks-6-lam-research-down-7-as-openai-revenue-shortfall-hits-chip-stocks?ref=yahoofinance&tlnk=yf-261204-cw3vww9r"
+   ]
+  },
+  "MCHP": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "NXPI": {
+   "text": "반도체주 약세 속에 함께 내린 것으로 보인다. 뚜렷한 개별 악재는 확인되지 않았다.",
+   "sources": [
+    "https://www.barchart.com/story/news/9138006/is-nxp-semiconductors-stock-outperforming-the-nasdaq"
+   ]
+  },
+  "COIN": {
+   "text": "비트코인이 약세를 보이고 모건스탠리의 경고가 나온 영향으로 52주 신저가를 기록했다.",
+   "sources": [
+    "https://www.thestreet.com/crypto/investing/morgan-stanley-sends-sharp-warning-on-circle-coinbase",
+    "https://www.investors.com/news/bitcoin-on-pace-for-historically-bad-month-amid-quantum-threats-ai-softness/?src=A00220&yptr=yahoo"
+   ]
+  },
+  "MRVL": {
+   "text": "실적 발표 뒤 가이던스(향후 전망)에 대한 반응이 엇갈리며 내린 것으로 보인다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/marvell-stocks-fall-4-85-182809941.html",
+    "https://finance.yahoo.com/markets/stocks/articles/earnings-week-recap-guidance-drives-205531653.html"
+   ]
+  },
+  "ULTA": {
+   "text": "실적 발표 이후 긍정적 평가가 이어진 것으로 보인다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/ulta-beauty-earnings-analysis-questions-204247157.html"
+   ]
+  },
+  "CEG": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "F": {
+   "text": "증권사들의 투자의견 상향 소식이 나온 자동차 업종 흐름의 영향으로 보인다.",
+   "sources": [
+    "https://finance.yahoo.com/news/qualcomm-downgraded-rivian-upgraded-wall-133405953.html",
+    "https://www.wsj.com/business/auto-transport-roundup-market-talk-dcbe767b?siteid=yhoof2&yptr=yahoo"
+   ]
+  },
+  "P": {
+   "text": "AI 하드웨어 관련주가 전반적으로 약세를 보인 영향으로 보인다.",
+   "sources": [
+    "https://finance.yahoo.com/technology/ai/articles/monolithic-power-systems-2-ai-171210710.html"
+   ]
+  },
+  "COO": {
+   "text": "분기 실적이 시장 예상을 웃돈 것이 상승 배경으로 보인다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/coo-q4-earnings-revenues-surpass-154900023.html"
+   ]
+  },
+  "LITE": {
+   "text": "AI 관련 광통신주가 마벨 등과 함께 약세를 보인 것으로 풀이된다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/marvell-stocks-fall-4-85-182809941.html"
+   ]
+  },
+  "HOOD": {
+   "text": "비트코인 급락과 모건스탠리의 경고가 가상자산 관련주에 부담이 된 것으로 보인다.",
+   "sources": [
+    "https://www.thestreet.com/crypto/investing/morgan-stanley-sends-sharp-warning-on-circle-coinbase",
+    "https://www.barrons.com/articles/bitcoin-price-crypto-selloff-death-cross-4a717aec?siteid=yhoof2&yptr=yahoo"
+   ]
+  },
+  "GLW": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "KLAC": {
+   "text": "반도체 장비주 전반이 오픈AI 보도 여파로 내린 흐름에 포함된 것으로 보인다.",
+   "sources": [
+    "https://www.tikr.com/blog/applied-materials-sinks-6-lam-research-down-7-as-openai-revenue-shortfall-hits-chip-stocks?ref=yahoofinance&tlnk=yf-261204-cw3vww9r"
+   ]
+  },
+  "DELL": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "SMCI": {
+   "text": "엔비디아가 분기 보고서 제출을 미룬 소식이 AI 서버 관련주에 부담이 된 것으로 보인다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/nvidia-misses-sec-deadline-filing-231950246.html",
+    "https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645?siteid=yhoof2&yptr=yahoo",
+    "https://finance.yahoo.com/technology/article/nvidia-delays-quarterly-filing-citing-ceo-jensen-huangs-affairs-with-employees-222314847.html"
+   ]
+  },
+  "FIX": {
+   "text": "강한 분기 실적에도 차익 실현 매물이 나온 것으로 보인다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/profit-taking-pressures-comfort-systems-170657524.html"
+   ]
+  },
+  "CIEN": {
+   "text": "오픈AI 보도의 영향으로 AI 광통신주가 함께 내린 것으로 보인다.",
+   "sources": [
+    "https://www.tikr.com/blog/coherent-sinks-7-astera-labs-down-7-as-openai-revenue-shortfall-report-hits-ai-optics?ref=yahoofinance&tlnk=yf-261204-mq5p268p"
+   ]
+  },
+  "BE": {
+   "text": "나스닥 하락 속에 그동안 많이 올랐던 종목이 조정을 받은 것으로 보인다.",
+   "sources": [
+    "https://www.investors.com/market-trend/stock-market-today/dow-jones-sp500-nasdaq-openai-anthropic-nvidia-jobs-report/?src=A00220&yptr=yahoo"
+   ]
+  },
+  "Q": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "SBAC": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "NUE": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "HRL": {
+   "text": "주가가 2013년 이후 최저 수준까지 내려온 뒤 반등한 것으로 보인다.",
+   "sources": [
+    "https://247wallst.com/investing/2026/12/04/hormel-stock-just-fell-to-its-lowest-price-since-2013-is-its-6-dividend-safe/",
+    "https://www.ibtimes.com/hormel-shares-plunge-weak-2027-outlook-3810501"
+   ]
+  },
+  "KR": {
+   "text": "분기 실적이 예상을 웃돌았다는 소식이 상승 배경으로 보인다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/kroger-q3-earnings-beat-savings-141600786.html"
+   ]
+  },
+  "CCI": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "VRSN": {
+   "text": "기록적인 도메인 등록 건수 소식으로 52주 신고가를 기록했다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/verisign-shares-jump-record-registrations-130041906.html"
+   ]
+  },
+  "GEN": {
+   "text": "52주 신고가를 기록한 종목 목록에 포함됐다.",
+   "sources": [
+    "https://www.investors.com/stock-lists/new-highs/new-highs-smucker-progyny-wec-energy-norton/?src=A00220&yptr=yahoo"
+   ]
+  },
+  "MO": {
+   "text": "배당을 57년 연속 올렸다는 점이 부각되며 52주 신고가를 기록했다.",
+   "sources": [
+    "https://www.fool.com/investing/2026/12/04/altria-has-raised-its-dividend-for-57-straight-years-is-the-stock-a-buy-in-december/"
+   ]
+  },
+  "SJM": {
+   "text": "52주 신고가 종목으로 소개됐고 주력 제품 수요 기사가 나왔다.",
+   "sources": [
+    "https://www.investors.com/stock-lists/new-highs/new-highs-smucker-progyny-wec-energy-norton/?src=A00220&yptr=yahoo",
+    "https://finance.yahoo.com/markets/stocks/articles/smucker-bought-uncrustables-1m-1998-123000525.html"
+   ]
+  },
+  "EW": {
+   "text": "2027년 매출 성장 전망을 내놓은 것이 52주 신고가의 배경으로 보인다.",
+   "sources": [
+    "https://www.marketbeat.com/instant-alerts/event-edwards-lifesciences-sees-up-to-105-sales-growth-in-2027-as-valve-portfolio-expands-2026-12-04/?utm_source=yahoofinance&utm_medium=yahoofinance"
+   ]
+  },
+  "DGX": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "REGN": {
+   "text": "실적과 기관 매수 기사가 나왔고 헬스케어주가 함께 올랐다.",
+   "sources": [
+    "https://finance.yahoo.com/healthcare/articles/sector-healthcare-stocks-gain-afternoon-204530613.html",
+    "https://finance.yahoo.com/healthcare/articles/regeneron-pharmaceuticals-rises-strong-q3-130945102.html"
+   ]
+  },
+  "AMGN": {
+   "text": "변동성 장세에서 방어적인 종목으로 주목받은 것으로 보인다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/three-defensive-stocks-hedge-against-143637706.html"
+   ]
+  },
+  "ADP": {
+   "text": "고용 지표 부진 소식이 나온 날 방어적 성격의 종목에 자금이 몰린 것으로 보인다.",
+   "sources": [
+    "https://finance.yahoo.com/economy/articles/bls-jobs-numbers-surprise-6k-142200889.html"
+   ]
+  },
+  "CDW": {
+   "text": "실적 발표 이후 주가 상승세가 이어졌다는 분석이 나왔다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/why-cdw-cdw-14-4-153020882.html"
+   ]
+  },
+  "ROP": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "A": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "LH": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "WELL": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "OMC": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "LYV": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "AWK": {
+   "text": "자회사의 지역 수도업체 인수 소식이 나왔다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/american-waters-pennsylvania-unit-buys-150600045.html"
+   ]
+  },
+  "MAS": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "PANW": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "YUM": {
+   "text": "최고 AI 책임자 영입 등의 소식이 있었으나 오늘 상승 이유로 확인하기는 어렵다.",
+   "sources": [
+    "https://www.nrn.com/quick-service/taco-bell-parent-yum-brands-hires-a-chief-ai-officer"
+   ]
+  },
+  "FTV": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "TGT": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "VLTO": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "WAT": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "CPAY": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "PG": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "DD": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "MSI": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "MU": {
+   "text": "오픈AI 보도로 반도체주가 약세를 보인 날 함께 내린 것으로 보인다. SK하이닉스의 미국 공장 계획 철회 보도도 나왔다.",
+   "sources": [
+    "https://www.tikr.com/blog/trumps-team-could-not-clear-a-path-for-sk-hynixs-45-billion-new-york-plant-microns-u-s-expansion-stands-alone?ref=yahoofinance&tlnk=yf-261204-98xfjpg7"
+   ]
+  },
+  "QCOM": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "TXN": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "ASML": {
+   "text": "AI 관련주 매도 속에 내렸다는 기사가 나왔다.",
+   "sources": [
+    "https://finance.yahoo.com/markets/stocks/articles/asml-asml-sees-more-significant-214502828.html",
+    "https://finance.yahoo.com/markets/stocks/articles/asml-stocks-fall-2-06-190124517.html"
+   ]
+  },
+  "TSM": {
+   "text": "미국 애리조나 공장 투자 확대 소식이 있었으나 반도체 전반 약세 속에 내렸다.",
+   "sources": [
+    "https://finance.yahoo.com/technology/articles/tsmc-adds-100b-arizona-factory-220735407.html"
+   ]
+  },
+  "180640": {
+   "text": "경영권 분쟁 관련 기사가 있었으나 낙폭의 직접 이유는 확인되지 않았다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9rd3hTNlN0djZLSW94aE9EOHVERG1xWnVtcWdwRTZtaFg5NXZkTV9BbEJhTVZ3d2Q2cGNzU0hVM3J4bVlDMW01RGt3Rm1vUTdCTzV6cHBlV3dlSjdPWEZhd19B?oc=5"
+   ]
+  },
+  "277810": {
+   "text": "로봇주 전반이 약세를 보인 흐름이 반영된 것으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMib0FVX3lxTFA0RnpQOGdieWJfWXFvMF9STEdkNHoyTnlQN2lRSU5rcHB4eVlYaWRyNXhYN1RyMm42d19ZVzlHLVJZMUVtMEc2TWNLT1hoaGRlOTE1Nk1paldIS3otV1VRcjJFUHI2OVcyUXpfcEszRQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5XV0xUZVJFRlRzT3ZWM2M3RGUyUHdPOW1kRUpaNlRTWnVaYm5tNTVtS2tLMHB4VkVaLTBNR1BwMzE5cVNNWXlZZ19aeGlBXzBoVUo4YlBKekZob2NLZmpVM1VFclltSkFT?oc=5"
+   ]
+  },
+  "095340": {
+   "text": "'1억불 수출의 탑'을 받았다는 소식이 있었으나, 코스닥 급락과 반도체 소부장주 약세 영향으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiZkFVX3lxTFByOEI2MUNCRXdHYzFPSmdRVFlySGI2cEpXcnAwVVU0M19sT3BWMmg3V3l2YW5OV2gtdVU0TzhLekdCZElfUy1lOU1BOGkzd1ZhODNiLXB2WUNoWGU1WlJEWFN0UUc2dw?oc=5"
+   ]
+  },
+  "437730": {
+   "text": "'AI 악재 속 로봇주 와르르'라는 기사처럼 로봇주 전반의 약세 영향으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8tU29Bdm51dWFXbzF2Y1ltMUVnVkQyN1JrWHJwV2ZkQXlUeWEyQUZMLVhuUHV6X3IxWHIzaUhodUV0Zmt0b0JHWlo0bG11SV8wRGfSAVNBVV95cUxOV1lKemNmdVhZRnVfbHltaldlMkRxS2JQREdDZENUcHhPVG45NHoxUnE3UC0zRml1X1ZqMmVtWWJDbHJVX1l3RGFCQ2FaVWJFTHZwdw?oc=5"
+   ]
+  },
+  "178320": {
+   "text": "주요 주주의 주식담보대출 만기 연장 소식이 있었으나 낙폭과의 연관성은 불분명하다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTE1Oc2ZYeUpJM0wzOFRJSGQ0ZVY5TDM5Vk5vRU45eGZUS29Xd2U1MVBHaWFyRTRJRHlrMXp2YVVHOW4ycDVfZmR5ZHFCeHVLVC16dWhJT1F5YzBnRUdWOVhtN2VHWDVyRjNISEExNXZCd2xiREk?oc=5"
+   ]
+  },
+  "108490": {
+   "text": "로봇주 약세 속에 외국인 매수 1위 종목이었음에도 내렸다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMib0FVX3lxTFA0RnpQOGdieWJfWXFvMF9STEdkNHoyTnlQN2lRSU5rcHB4eVlYaWRyNXhYN1RyMm42d19ZVzlHLVJZMUVtMEc2TWNLT1hoaGRlOTE1Nk1paldIS3otV1VRcjJFUHI2OVcyUXpfcEszRQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5xWTdxcl8weHFURmVFcUlOazQ3NTgycGE0akVkSVNvbGpvenZDVFYxMFN0NFFZUkdqM3dYTXNvMEpLUkhIZHprbzYyYnVjLURXQWdnNjRkY0VpT3FEUXJLR0pJQ29rNTFC?oc=5"
+   ]
+  },
+  "218410": {
+   "text": "통신장비 업종 기대감으로 최근 올랐던 종목이어서 급락장에서 하락폭이 컸던 것으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTFBfU2pKYl9UZTZicXlkSk9tN3MxbGlvU3hPZkhwVzFPZS14M2RROE1mNlFVeDh1VVlZTzFGaGV3ekJJM3c0UWkweDFIQndBeHFZeXpZck1GNk1qZzJ6RjE1TWRUTVdxT2FVRkpGWEoxcDdMVmc?oc=5",
+    "https://news.google.com/rss/articles/CBMigwFBVV95cUxORnJfNVktMkR5cTE3N3BIekgzUzRkQkdlWm1sSlVOeGRENzlCZ1puVk5wNndYX1VPZkdVWjNpWlpNX1JQcFRsNFRkZlZPenRSc3g3aDh6UDFyYmc4aGJ4ZGpxXzFNSXptNk8yNVVGeDRwblhGYVdCS2U0aWdRa1F2VEdvOA?oc=5"
+   ]
+  },
+  "030530": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "267260": {
+   "text": "오픈AI 쇼크로 코스피가 급락하며 전력기기주가 큰 폭으로 내린 것으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1mc0xpeWlrRUo5bnItNlpVZHJNcy1IXzlDeWR4eDBaMzFoM0hWYmFGazdESVZBUk1UNURZYm5QRWVGQXAyUXFqT1A0Rl9La0dFZ0NZa1RwNVIwUQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1fMi1KM3RLRDlhMkhMOGhuSnFyWTlrWmFJRG5YOGItTnRrb2FOamZnazY1SVFkekJkbVZvMFRYUi11TGhYVkNJYnNKbDhyT1lESmxETzZFQU9yUQ?oc=5"
+   ]
+  },
+  "058610": {
+   "text": "삼성자산운용이 지분율을 늘렸다는 공시가 있었지만 하락 이유는 뚜렷하지 않다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMie0FVX3lxTE45TlBFUHotUUpWeXIxOGZEUzlhVURDTV8wVVVjaU1MV3d6U2xBSzFDM05xbWpKcWo0TklVbHA1cE9Kd3dsSTF4SmNwR3FZSk9OWXZaRUhnRVdOdDZkdGl0Nl9NSVdzMURhTzJseHlnVEsyMG44Z3E3UXlZYw?oc=5"
+   ]
+  },
+  "298040": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "036930": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "084370": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "222800": {
+   "text": "애프터마켓에서도 하락했고, 사모 신주인수권부사채 발행 소식이 나왔다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMickFVX3lxTE9FaWZWMkhnb1AyWEtaNnlOOTE1WHo3YUlKaVdvUDVMcDhhd0Y4c1BHem9ac1Z1TEZwRmRRT2t3ZTgzdU5KSTZPdnBaS1otU0VEdnNCRmVfdGtGSlR5MkQtV0tWVWJoaWRLbXJ6SEo3OEZ0UQ?oc=5",
+    "https://news.google.com/rss/articles/CBMibEFVX3lxTE9YOU5raDMwd3VVQjR1RnZ5Vks2SjY4VVRURzB5YXpnLUZQbGhXblRhSlNRTkkzSTdHa3RfVzFxdFQ4Y3dTQ0VPOWdQcVBiNmJocmZnVUV6VXNhLXJYWDVQZ3RhVXBCYmhrYjQwNg?oc=5"
+   ]
+  },
+  "034020": {
+   "text": "코스피 급락 속에 내렸고 애프터마켓에서는 5만원선을 회복했다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBXYkNOU2p1bWNNQl9ZR3dYZFNLTEhtLVVBSEdJVmFJT0FZeUItQTlmdFJYMnpqM2VjMmFUMF9wRU5oNjVmV2pYeTVGVVdxVjBZemRSTHRRTjZ2MVAzMHFvSjlFR1dfQWxU?oc=5"
+   ]
+  },
+  "010120": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "080220": {
+   "text": "코스닥 급락 속에 반도체 관련주가 내린 것으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9CeDRzMFo1YW03dkROaW5HZWNyLVllcXNmdGFJemJ2amNBTWxPVDRNVGFyTHJXTHVqMGJaSzBVWDBGSnBncjY2amtmQW5XU0tyQWczVFZTS2JGUVhB?oc=5"
+   ]
+  },
+  "009150": {
+   "text": "삼성전기는 최근 급등 후 '6일 천하'라는 평가가 나올 만큼 하락 전환했다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1xUGppelZtRjM5WnRObXl2WjVocThKSDUxZ0JtdWZ0d0JMdTBRY0MtUEs5SkwyTHhYU3FCUmpWOG85YlpzQ0lJdndnWXl2NjE1d3Y1SmtFWXh2VS1nbE1v?oc=5"
+   ]
+  },
+  "131290": {
+   "text": "HBM용 프로브카드 공급 확대 기대로 올랐던 종목이 급락장에서 조정을 받은 것으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMib0FVX3lxTFB0Xzk3ckNZRXV4TXNGdnAzZEhyRF9kYzlTNXpJYnRnVW10Sk9YYVpBSVFtaFRfblhTZVhRYjhpaWhiQWZaNFU5QjVfcHoxRFF5MHh5MXUtbTVOeV9zZzhHbDE3Y0RSSi1ZNmNBZ0pfNNIBb0FVX3lxTFB0Xzk3ckNZRXV4TXNGdnAzZEhyRF9kYzlTNXpJYnRnVW10Sk9YYVpBSVFtaFRfblhTZVhRYjhpaWhiQWZaNFU5QjVfcHoxRFF5MHh5MXUtbTVOeV9zZzhHbDE3Y0RSSi1ZNmNBZ0pfNA?oc=5"
+   ]
+  },
+  "098460": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "141080": {
+   "text": "코스닥 급락과 소부장주 약세 흐름의 영향으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTFBoZVRpSTV3ekJreGlUeElVLWc0cktRLVQybDZLLVNRb3NuSHBBd2MzM1RiOHg1Z24yOEN0UktFN0JzQkdTU3hvaUdXLV9EX1NvaERhNWxhQklMM09RUW1WWk5zd2xPb2djcFBlSWJMS3R1Ym_SAXNBVV95cUxQaGVUaUk1d3pCa3hpVHhJVS1nNHJLUS1UMmw2Sy1TUW9zbkhwQXdjMzNUYjh4NWduMjhDdFJLRTdCc0JHU1N4b2lHVy1fRF9Tb2hEYTVsYUJJTDNPUVFtVlpOc3dsT29nY3BQZUliTEt0dWJv?oc=5"
+   ]
+  },
+  "440110": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "000990": {
+   "text": "경영권 관련 보도가 있었으나 반도체주 약세의 영향이 큰 것으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTFBwQks0SjVBRnhQRmJNeHhmNDdHWDFkMnpWQjRRMXIwS1RIZzlkX0NzX2ZEMzZyWUlPMWdJeWY4NGZ6R0F0MkNvM25wdkNuTHlkcGtkREt3Ty1LT3B4WGtCd01LSkpmM1JnMXVkZV90SWJ0c2PSAXdBVV95cUxQdVZURDllbF9IZzI4TGFmM1NZdFFkVmItMU14aUdGZ0l4QzU3M0tKUkxzdnBleF9tTUxpZTREcVJKMHN0Z1VuT2YyRFR3bWpVMmhtQUkzcXUxS2l1T3hndlFZWFlITmpyOHhhSWx0Z3pqdUdFN1E5MA?oc=5"
+   ]
+  },
+  "039030": {
+   "text": "코스닥에서 매도 사이드카(프로그램 매도 일시 정지 제도)가 발동될 만큼 급락한 영향으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA3eTdobEs2Y2g0ZXZTMlZJLXNxVGpqd0FJY20tN0hCUG5qNmE1QnlCanAtS21QQklmRVh1emtaWERYUk5MQkRRVXJaTzhROS04Rk9MNmJaS1ZoOFc2S2pzLdIBeEFVX3lxTFBpa21zc3R5aER2ZGZkdU5LWXliR0F6d3JPeUsyT0M5Q2M3VGx4bjZGRzhDaWlVeDNUMDB2cDROYWNpNWY1VFVndkVMUEczY2U4VjItWWtOa0x3cDdpYmRpWW40Y28teEEwVlhIYlZVZFY3WUZnaGdyTQ?oc=5"
+   ]
+  },
+  "403870": {
+   "text": "코스닥 급락 속에 매도 사이드카가 발동됐다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA3eTdobEs2Y2g0ZXZTMlZJLXNxVGpqd0FJY20tN0hCUG5qNmE1QnlCanAtS21QQklmRVh1emtaWERYUk5MQkRRVXJaTzhROS04Rk9MNmJaS1ZoOFc2S2pzLdIBeEFVX3lxTFBpa21zc3R5aER2ZGZkdU5LWXliR0F6d3JPeUsyT0M5Q2M3VGx4bjZGRzhDaWlVeDNUMDB2cDROYWNpNWY1VFVndkVMUEczY2U4VjItWWtOa0x3cDdpYmRpWW40Y28teEEwVlhIYlZVZFY3WUZnaGdyTQ?oc=5"
+   ]
+  },
+  "240810": {
+   "text": "오픈AI 쇼크로 코스피가 급락하고 소부장주가 내린 영향으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTFBoZVRpSTV3ekJreGlUeElVLWc0cktRLVQybDZLLVNRb3NuSHBBd2MzM1RiOHg1Z24yOEN0UktFN0JzQkdTU3hvaUdXLV9EX1NvaERhNWxhQklMM09RUW1WWk5zd2xPb2djcFBlSWJMS3R1Ym_SAXNBVV95cUxQaGVUaUk1d3pCa3hpVHhJVS1nNHJLUS1UMmw2Sy1TUW9zbkhwQXdjMzNUYjh4NWduMjhDdFJLRTdCc0JHU1N4b2lHVy1fRF9Tb2hEYTVsYUJJTDNPUVFtVlpOc3dsT29nY3BQZUliTEt0dWJv?oc=5",
+    "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5jenBtVkkwb3k3c1V1TWhKLXZBLWdaY09XYzBHckdmajRSU09qZ3g3OEt5aWFBQU85UW92WU1HWU4ySXAwUWJDQXY3Qmpham1aTHZ5eGl5X1lSc3lkcDdRadIBeEFVX3lxTE56OXBJQ1YwUzloNnpXa0pQXzdWeWgtZTg5S1Q3NGg4ZUFKaDJ6YXdQZW01ai13ZmJuUV9UeXFGb2RFVmZYWWgtTTN3dkw5VXd1WVZqVTBxOF9GeHJrVjRvZmhnTWtMMGNBSEdXY0FwSTBuNER1T3RWQg?oc=5"
+   ]
+  },
+  "067310": {
+   "text": "마이크론 주가 하락 관련 기사가 나온 것과 함께 반도체주가 약세를 보였다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMid0FVX3lxTE9tRXZaVndqRjRlOVVOcEhsOGxzUmduZUxRZFVTQkNjNVJPLWNsWEg0MVhscGJZWjBVM2x1aXQxcngxOXNFejQ5S0tzTHZXZjEzM0ZMTlExeFBtaldlVHVBdUtsRllJRjFtdGZFUFFUa3ltRS1fekZZ?oc=5"
+   ]
+  },
+  "042700": {
+   "text": "오픈AI 성장 둔화 우려로 반도체주가 직격탄을 맞은 영향으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMibEFVX3lxTE4tQmNOeXBoNk1pS1lCSkhlcms1cHk1VHFQcGRTcWsxdGtHbDVvU2pUR29FSUdIcE9IaWlkMi05M0ZKWEJIdmFCVEJ5Unl0MGpuRkVHb3l2Q2xMSW9xdWxfa1VqWndscGhxaWJBZdIBcEFVX3lxTFA1dHZVTTczaGJ1RUJrUi1VcHdkSGtCcS04ZkRRY3RhSHliUGhWaUM3MnJOUGU5TmRKb21Xa0VhbFdkZkFwVW1ybmgydWd2eVdncVZXUzI1d0NPMmI5X3Y0X09IMVhsNXdYQWVfeVBXSmM?oc=5"
+   ]
+  },
+  "087010": {
+   "text": "삼성자산운용이 지분 5% 이상을 신규 보유했다는 공시가 있었으나 하락 이유는 뚜렷하지 않다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE55R1Z1enZPSXJibW5MV1hsMjJOcVAyWXNXRWF0bTFMRVkwZUFNdDJTOWJKX3ZKcUlucDN2NTJLekRYYS1acjZVaGZhUXV0QQ?oc=5"
+   ]
+  },
+  "010140": {
+   "text": "중국이 LNG선을 대거 수주해 납기와 선가 압박이 커졌다는 기사가 나왔다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1WSVBqanZhTGd3dTBWdU1nR2YxbkI3Um0ta1poelZFUC1jcEJPdkdsbHBGSkNselg1WUhYdzFRN1l1c0F6QTNGUjIxc2h5NTNGaEhMV1ZHY214dmtmSXJGV3pNYzk0aWs?oc=5",
+    "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBYd3JrSkxNVG5kOE8tUkNkYTNMVUFsaFNpNUJILUc4Q05DZjMtXzV4a21nSDNTZ0NKdjFldEdTQ3EwaUlUUUhQbmE2RTl6enFjc21fWjZGMkowc0JXUlVKTU43SXJKU1By?oc=5"
+   ]
+  },
+  "058470": {
+   "text": "코스피 5%, 코스닥 6% 급락한 장세에서 외국인 매도 영향으로 내린 것으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMicEFVX3lxTE0weDFGX1YwdWYtN1Vac2JZbE9ySHZWWUI0YzB1SlF2TFBjaFUzWjhPbkFVRjJUZlNTSUJyZGZaXzBoZlFNRHlHemdET0E1ZTNZYnBYNHh6WFRvaTRoQURJS2tPaVhQaENqMGlTZkdFajDSAXRBVV95cUxQVzkxQnJxTkJVS1F3MXgxSWJxYVRUQ1BsbVNMVXk1Q0E3ajk5VmpnMjI5LVphdTd6enhxQUtTaUVxUUVYaGdCNW5aTEZfak01MXIwaWJzZjhBNDczWVJHTlp1U0NFbC1pRzU1VFNqQ0xnU2MySw?oc=5",
+    "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5wSnRMMDV0ay11cXdOazhFZ3Z4M1BxRnFpQzB2aUEwOGJMRzFjeHY0NGxVX1JnNGZJbVhtcmx5dDNhRnJOU0x6Q1JHNTVhZW16WHdMUWxDMGFHVkZu?oc=5"
+   ]
+  },
+  "064760": {
+   "text": "외국인이 순매수를 이어갔지만 코스닥 급락 영향으로 내린 것으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBDMDRRNXRVdGdfeF9VZHluUFZhanROTzhKanhNeGpjdHNtQ3lsRHNpNklDWjFFU2h3VGZ2MWFFZ3Y4UHJmMnY4engtaVdzWU9jTkdROUlYVWpobkkz?oc=5"
+   ]
+  },
+  "319400": {
+   "text": "'7천만불 수출의 탑' 수상 소식이 있었으나 급락장 영향으로 내린 것으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBWeGotY3ZRNXlCU3Y4N1NUYWR1SnhpeVZiMkNueFhTNUtJaGhFT0NyNS0wVjdYWEJFTEJxQWNaa0xvcFZJaV82Nm02R2ZIY2VhcXNTTmdKS1BXM3lheXVfaGFB?oc=5"
+   ]
+  },
+  "078600": {
+   "text": "코스닥 소부장주 급락 흐름의 영향으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTFBoZVRpSTV3ekJreGlUeElVLWc0cktRLVQybDZLLVNRb3NuSHBBd2MzM1RiOHg1Z24yOEN0UktFN0JzQkdTU3hvaUdXLV9EX1NvaERhNWxhQklMM09RUW1WWk5zd2xPb2djcFBlSWJMS3R1Ym_SAXNBVV95cUxQaGVUaUk1d3pCa3hpVHhJVS1nNHJLUS1UMmw2Sy1TUW9zbkhwQXdjMzNUYjh4NWduMjhDdFJLRTdCc0JHU1N4b2lHVy1fRF9Tb2hEYTVsYUJJTDNPUVFtVlpOc3dsT29nY3BQZUliTEt0dWJv?oc=5"
+   ]
+  },
+  "066570": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "329180": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "257720": {
+   "text": "K뷰티주가 주초 상승분을 금요일에 대부분 반납했다는 기사가 나왔다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9zRUFLTFpNXzF5TFcxaThqc015YXRSNHNMcUIwRjllUXBucDFOaElTVy1paUxmekFvRjNTb3NGUWFiZHNuT0RoWnlsakdfXzBVanNjRTRRWFcyd3lDTzFXbkFQdWRVdw?oc=5"
+   ]
+  },
+  "298380": {
+   "text": "코스피 5% 급락 속에 바이오주도 함께 내린 것으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMicEFVX3lxTE5WSXZHZEpYb3k4dUFzaW9menIxbTNQYllUVDViUjBpQU5NMk9FNUNzUFdEV3hZLWpzc3VzTHJHMmtvaTh6dFNONzZQLXFuVkpCdmZaeEh2bEYxUjhEa2ZGOW0tSFhIeFBDTnRrWF9mT0Y?oc=5"
+   ]
+  },
+  "357780": {
+   "text": "솔브레인홀딩스의 자회사 흡수합병 소식이 있었으나 하락 이유는 뚜렷하지 않다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMibEFVX3lxTFB3dHpsbzZxSjczNTFQWmxSZ1JNd3FGbldjZkJCV1ZtMVczaWR6M3JCWWVEeDVKUGJVbEtvUEVkUnFuMmY1ZkdXSnlEV29iMnZLRHRpeE5BVURNRURubEU4LV9jdTh1OUtFSXQxcA?oc=5",
+    "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5ELV9Kd3U3X1BQTkJuLV9pZFMwWm5QOEthdFctV2F0NHR3cFllaFBra25pVEFuYldSeUpVT196Y0xsR3Q0QTJybHg2a1dKMzhPa1pZMmNDOV9jaWFY?oc=5"
+   ]
+  },
+  "006800": {
+   "text": "증권사 3분기 순이익이 크게 줄었다는 기사가 있어 업종 부담이 컸던 것으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5TTWx1Tmw0dUV4ckJkc1NxbDlYYmJoYlpFM2dyS3Y3SzcxSkRNODd5YXc1VkJzdHN2cmRrWTVLSWtPV2N1RTByMXA3cHpkVVNELVlTbW5pNHQwQWhLQnp3VmdxWk0?oc=5"
+   ]
+  },
+  "000250": {
+   "text": "코스피·코스닥 동반 급락과 사이드카 발동 영향으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMib0FVX3lxTFA0RnpQOGdieWJfWXFvMF9STEdkNHoyTnlQN2lRSU5rcHB4eVlYaWRyNXhYN1RyMm42d19ZVzlHLVJZMUVtMEc2TWNLT1hoaGRlOTE1Nk1paldIS3otV1VRcjJFUHI2OVcyUXpfcEszRQ?oc=5",
+    "https://news.google.com/rss/articles/CBMicEFVX3lxTE0weDFGX1YwdWYtN1Vac2JZbE9ySHZWWUI0YzB1SlF2TFBjaFUzWjhPbkFVRjJUZlNTSUJyZGZaXzBoZlFNRHlHemdET0E1ZTNZYnBYNHh6WFRvaTRoQURJS2tPaVhQaENqMGlTZkdFajDSAXRBVV95cUxQVzkxQnJxTkJVS1F3MXgxSWJxYVRUQ1BsbVNMVXk1Q0E3ajk5VmpnMjI5LVphdTd6enhxQUtTaUVxUUVYaGdCNW5aTEZfak01MXIwaWJzZjhBNDczWVJHTlp1U0NFbC1pRzU1VFNqQ0xnU2MySw?oc=5"
+   ]
+  },
+  "402340": {
+   "text": "코스피가 5%대 급락하며 SK스퀘어 등 대형주가 내렸다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMib0FVX3lxTE1XbUxFSnp1ZmVOVmRiVGI2dG85ZkFGaEkxWVIzSVRHVjdvWk1ESnFrYzZIU0VOalcybFJ1X0dHeEZiR3JPbGxUanJTNzlsREtNT1lrOV80Yl9jRnA1dndMWFJUNC1hVUZmTWg0Tzdyaw?oc=5"
+   ]
+  },
+  "214450": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "086520": {
+   "text": "에코프로가 7만원대로 내려오며 에코프로비엠도 약세를 보였다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5uT2Q3Z2s3UFNHUklFRE5HV3lLbHVpaGt0U1Q4OGZzRUd2cW5Gb3d3LXZucEV3NWxWSEZrdXZGVzlJMFlVMEJkWG1lQ0h5RHpzNmVzajU1QXljYmFibTV2bmdnNA?oc=5"
+   ]
+  },
+  "042660": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "247540": {
+   "text": "AI 수익성 우려가 되살아나며 코스피가 급락한 영향으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5uT2Q3Z2s3UFNHUklFRE5HV3lLbHVpaGt0U1Q4OGZzRUd2cW5Gb3d3LXZucEV3NWxWSEZrdXZGVzlJMFlVMEJkWG1lQ0h5RHpzNmVzajU1QXljYmFibTV2bmdnNA?oc=5",
+    "https://news.google.com/rss/articles/CBMidEFVX3lxTE1ncGpIaDZIZnBPWmNNYnQxTFVJc3d5LThLc3NRalFqbktZWGRYMk5Jb1d6d0x1M1pHNVM4LU1GbUg1cjZXczR4LS1VZ1NJTXJHR1VZbGYwTkY4MnQ0Tm4yWUpNeXRoZVk2NWlUODd3SjdsZ3ZQ?oc=5"
+   ]
+  },
+  "319660": {
+   "text": "반도체 신규 팹 투자 확대 기대가 있었으나 코스닥 급락과 사이드카 영향으로 내렸다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA3eTdobEs2Y2g0ZXZTMlZJLXNxVGpqd0FJY20tN0hCUG5qNmE1QnlCanAtS21QQklmRVh1emtaWERYUk5MQkRRVXJaTzhROS04Rk9MNmJaS1ZoOFc2S2pzLdIBeEFVX3lxTFBpa21zc3R5aER2ZGZkdU5LWXliR0F6d3JPeUsyT0M5Q2M3VGx4bjZGRzhDaWlVeDNUMDB2cDROYWNpNWY1VFVndkVMUEczY2U4VjItWWtOa0x3cDdpYmRpWW40Y28teEEwVlhIYlZVZFY3WUZnaGdyTQ?oc=5"
+   ]
+  },
+  "005290": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "000660": {
+   "text": "미국 뉴욕 낸드 공장 건설 계획 철회 보도가 나왔고, 외국인이 크게 순매도했다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMia0FVX3lxTE40QnZYdHpqNmVsblJGNDJFLUNJQ2g5cVFUd2dMakx3VE8zVktvZEFLMUdrVVdBVjBIN0E3R0VWTGNWMlRwWkpjVlRrLVNOSlA5SnAzZ3VOU2ZLYmk4ZXpZZVZRRzZFeWJrUUVr0gFvQVVfeXFMTnNVUG9hVXB3YmViY3pFX29xZW5jUnhJSkZYUm1GUzdSWFRueXFGY3NWaU82TEQyZG5STkUzOXFxOWpNbUk1YktKbm1uNU5QVXRSaF9LLUtoUzVLYk5TMk9oYmdQNDd4ZHdCUUlITmVr?oc=5",
+    "https://news.google.com/rss/articles/CBMiZEFVX3lxTFA1a09kMkU1OXlxeGEybXlvUU05LTlCZkxob3Z2WEREUW00ampMY1YyNmJPTXRHNGdjSFJ6RVN2Z3hQR01RTUo1M0loSzVYb0p3T2pUYkxxYXBiSXQyaExiakIzVTE?oc=5",
+    "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9FaGNiMnlPVkFtMWpDTmtuREVwSnpJNW9yNEJJYTFXRngydVJ1SHZNRGdSYll1X01BWTJwX1l0Q1QtbTZNVUVDb3g4WUwwOXZLSzV6cjF3cGFFRVFoUWfSAWNBVV95cUxNYkFCWlhMU2xHYjJUb3dNTi00Z1ZqQlNjZWNYcGxka2JhM0RMbmtqSVBhbFVaUS00N3QyaFZtMHpDR21lb0FabDh3c3VEamFJTExaT2k0U1R1YVN2d1R4eWItYzg?oc=5"
+   ]
+  },
+  "031980": {
+   "text": "HBM 증설 기대 기사가 있었으나 코스닥 급락과 사이드카 영향으로 내렸다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiYEFVX3lxTFA3eTdobEs2Y2g0ZXZTMlZJLXNxVGpqd0FJY20tN0hCUG5qNmE1QnlCanAtS21QQklmRVh1emtaWERYUk5MQkRRVXJaTzhROS04Rk9MNmJaS1ZoOFc2S2pzLdIBeEFVX3lxTFBpa21zc3R5aER2ZGZkdU5LWXliR0F6d3JPeUsyT0M5Q2M3VGx4bjZGRzhDaWlVeDNUMDB2cDROYWNpNWY1VFVndkVMUEczY2U4VjItWWtOa0x3cDdpYmRpWW40Y28teEEwVlhIYlZVZFY3WUZnaGdyTQ?oc=5",
+    "https://news.google.com/rss/articles/CBMid0FVX3lxTE16N3owaFA5RW9TX20yRUZmSW5fMU5rTWNPNDF1ZUZVb001QUxLeHQ1UWRndjd4dFpRSmZvVUcycG43ZWZvSHRWbjg4WUFtdERoMDZZY1NDWFZRNnJKeTFiMy1jTHFjMkh5dUdYQkw5ZVlfbi04Mndr0gF3QVVfeXFMTXo3ejBoUDlFb1NfbTJFRmZJbl8xTmtNY080MXVlRlVvTTVBTEt4dDVRZGd2N3h0WlFKZm9VRzJwbjdlZm9IdFZuODhZQW10RGgwNlljU0NYVlE2ckp5MWIzLWNMcWMySHl1R1hCTDllWV9uLTgyd2s?oc=5"
+   ]
+  },
+  "005930": {
+   "text": "삼성전자는 미국 냉각업체 인수 협상 소식이 있었지만, 오픈AI 우려로 반도체주가 약세를 보인 흐름에 내렸다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMicEFVX3lxTFBzb2dVb1ZDWi15RjBzSlg3VUF1c0VUTHNBVVRkM1lZQi1mZ09mdldwSmx4UEdWS2pDMkc0QjI1OUp1R3dhSy15aGk0ZlhEdWNSejV6a09nU012ZUdJWlFDRDhGTUdrd1JBVWtiTmhtVUI?oc=5",
+    "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1iSjJIOExGYVF4ejNTZFUzN011VC1ZcVlZaU5mNEc1SC1PcFZSak5xcjRFZ04tZTFDREwzalhDV0pKQmhzOWVkN3JfQmdNVXNveEpvWW1qM2RROFZKN0traA?oc=5"
+   ]
+  },
+  "003670": {
+   "text": "캐나다 GM 합작공장 공사대금 분쟁 보도가 나왔다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMib0FVX3lxTE5HeEpXQWtUWUpaTGEzaGNRWlNYc09hUnV4V3ZaRl85c0JLVFRIM0lYaW51ZWRyczh4dFFCcGVOLU1ZT24xSlpyVzJodEVJOWRwdFhCTVZDMUp2WDZXZG94dFhaQ0JxZXJZblFGRXpVaw?oc=5"
+   ]
+  },
+  "237690": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "006400": {
+   "text": "미국에서 ESS용 배터리를 첫 출하했다는 소식이 있었으나 코스피 급락 영향으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMigAFBVV95cUxOajFIR3oyc3FmR1MzQmlUdndDNzNrVERSZG9CMVh6eU15SnN4UnEyTUJXejJuUDJCNEZsTnZoUUdNVXNYY2R1YUJsS3BhYzJxeDVwa1Nmd2EyMjBpT09sTm9wamRvUUoxRDZLRGk0MkhDSi1kbktaRXVaX3I4WHdfRg?oc=5"
+   ]
+  },
+  "196170": {
+   "text": "삼성바이오로직스가 알테오젠 약품의 원료 위탁생산을 맡는다는 소식이 있었으나 하락 이유는 뚜렷하지 않다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5QRDg1cEVPYTF6UmlNZmpOa0h5TFJEbjJSdXNaMk9JSlR3M2FaQXhDajlqVm5jY1lQb2FBSVN6THM1VWlnTW9IWGVsWjMxYnQzbHhWcHFB?oc=5"
+   ]
+  },
+  "005935": {
+   "text": "코스피 5%, 코스닥 6% 급락 속에 반도체주가 함께 내렸다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiakFVX3lxTE1UbXBCdVlGMzNsT0lnWlhqS2NTOFlPNjQ2bFNDeWFLM3o3ZmZyU05BWm5JS1RtOTBvRGJzbWlzSXo1cWFXemFxRS0tY0JZajVNLXg5cElrX0lxMngwMXAwa2hvMWZIN29LcnfSAWpBVV95cUxNVG1wQnVZRjMzbE9JZ1pYaktjUzhZTzY0NmxTQ3lhSzN6N2ZmclNOQVpuSUtUbTkwb0Ric21pc0l6NXFhV3phcUUtLWNCWWo1TS14OXBJa19JcTJ4MDFwMGtobzFmSDdvS3J3?oc=5",
+    "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB3U0JYbjhkRHgwRjN0bXUtU3NnMUNMR0xRa3JBakJic252QUFBUG9tZXI2bUQ3NVZYeEZBQTNISGs0ODdaMFQ2WUNZa2pmQU5FQVJWT1RZNHF1ZWtfX3RTZWxLYmZrT0pC?oc=5"
+   ]
+  },
+  "028300": {
+   "text": "주가가 5%대 하락했다는 기사가 나왔으나 개별 이유는 확인되지 않았다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiaEFVX3lxTFByMFJVbXc0SE90SEFmdW00OWpXMEM2cFhwYjJDRW1sSUlkZEUzY25KdzJQNHFtTklPaUNCNnUtOUVReFo3NzdZYzYyT1VOZnNaUTgzS2FEWm00UldoV2duUUNqS3BVNnRC?oc=5"
+   ]
+  },
+  "015760": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "010130": {
+   "text": "영풍이 고려아연 주총결의 취소 소송 1심에서 이겼다는 소식과 경영권 분쟁 이슈가 있었다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMi1gZBVV95cUxQM2tXQnlZQWluNlZNMkltOWJpUTk3QlJpRi1WNmt6dzZJS0sxdjNFM2ZsZkdfNHpRUzZqd1BzR2xkVFoyU29aWXp6MllQVWVqaWN4Qi1HVGc2UTktYWs2M0VHTEVEalNyOXlIclFXLUNPQS1xUXd6OUJ4cGo3cm11UHVSLVdpY2FrYVhRU3EzNGZBS1dzVlAtbVJ5RDh1dW5ZQm9mUUEwRzJZQWZzZkg0UmZXVEwxVlhMeDVWQmhHbm1mZVJLTnpXRjhwczcyNnlwejJyN1R5YWVDay1GRW1FeVpxMHNwQ3p0NEk5eUFnOUZLNEk4YWlSWWZaeUxCTkRZd2tkMGFoWG5WN3BqdUg3OGJCVlF6cEhvQ1dqUGlFTExwZHdzQ0pLZTRZRnRsQWtacGU4b09pS0VpRnpZY29OM1A5STBMSWNPSjFlWjZHLU52OHJXY0RZZ29uX2FGeHh1aGdTaEt6Y2tON2dVX0JvUXlhTXkzeWFCblpfVU1UVktUNmlfR0ZKYUkwTlRCV1lNaGkzbWtiRFd5ejR0djAtOC01UUVDZVhUVlFZYUtEak9vN1NsQUQzX3llSUVpZHFKaVNCbVlROGtUN1F2XzFqXzBOVHpmal85a3hURUxCdF9vc3B2eDFEbzQwNE1TUHVlU3dqREdEUVZvU1lCODhuUS1BbEU0dFhZeGFVVElsVWNrR1lRUTNUbnY0bWo3V3JjdE5raWRHMGFCNWZaTktaamkxMEZQZUJaUk9GdjMwTzlueld4TC1GeFhXaFBWS0UwNkl4UkxMM0ljSVpkYWtsdlJHNUtTLUZEc1Fiem5CSjB5aHpuR0l2bTJZM1dQUnVtY05DVVIzSFpvMVRPZ01SRXB4VTQ2YWJXWk9VejlPamVmRkVDazhWNi05T05XbnE1ZDQ1VDFwTnRYMEI0SjdnMXdXTExqQzJpSFQyZm9raGY0Y0xjb2J0cEY2ZVVWeDAwX2FmemNaQUxZN0QtdDFPVm5NbFRuSUNuUmtTWmd6UWg0aEFwNnVFbk5zaFhmQkFqa0lMdXI3SlVNWlp4M3NPZlNKeFhKWGt1ZGtjVnNjbnZzMHZBTklreFpEM1ZQeExqLTVpbC1YaHhOMkEtVUF3cERGODVCZw?oc=5",
+    "https://news.google.com/rss/articles/CBMib0FVX3lxTFBoZktWUU5ZaVdoOS1FZGpHMHVSRVhrQnVQUEpJMnc3dWl0UmZfYTNpRU9hcVBSRXB4MDl6T3JKM080UGZJV190cEVLZmpHdlB4X3UtOVQ2TmdrSjhGQzBORFZIZ3pjcFh3QmduSUozMNIBb0FVX3lxTFBoZktWUU5ZaVdoOS1FZGpHMHVSRVhrQnVQUEpJMnc3dWl0UmZfYTNpRU9hcVBSRXB4MDl6T3JKM080UGZJV190cEVLZmpHdlB4X3UtOVQ2TmdrSjhGQzBORFZIZ3pjcFh3QmduSUozMA?oc=5"
+   ]
+  },
+  "018260": {
+   "text": "자사주 소각 결정에 따라 급락장에서 홀로 올랐다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9iZ1JudTVRSWZTS3FaZWZYVklIcHYxb29GS1RLYjZDVlBkbzNIVFhqZXN3eGJZLVdldUVCVk1EU0pjdVB2dWFENm00YVYwbHJCYlZ4NEJOXzRhUdIBWEFVX3lxTE1MTXU5UERmRS1KTEo2LVJfTkFiWlJjZkpUc3k2OHVHTEFINGJHVDNLTF9ra2VDQjZOeFZqeFdhaUdubFNrc1NaUXpVVENXRDd6S01CZUhlaVY?oc=5"
+   ]
+  },
+  "086790": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "033780": {
+   "text": "뚜렷한 이유 확인 안 됨",
+   "sources": []
+  },
+  "011200": {
+   "text": "미국 터미널 투자를 확대한다는 소식이 상승 배경으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE0zcFlBZVFoc1pKX0dGRzVrQ0RPSnhPcHlGWFVzRGl1dGtsMG4xOVhhMGUxY05rcDJjZWJCTjJBcVlJTy1PWHJYOUUzSXpCZw?oc=5"
+   ]
+  },
+  "028050": {
+   "text": "3조 6천억 원 규모 화공플랜트 계약 관련 소식이 긍정적으로 작용한 것으로 보인다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTzVrYUZyVzMwMFQyUW85SG5ISnd6YTRnUmtJVWN4TjUwUzliWG1vd1hiWjJfUFZLQUFsUXdKU1hvc3J0ZUtEZ0o5MFpvdm52RTZ5SEs0TzlXUzcwQWR4YkplS2ZZSTcwMlZkaDlsZXljMjRJMFBla09meUdLd3JZNmxaZVFXVmZ5bUZkag?oc=5",
+    "https://news.google.com/rss/articles/CBMid0FVX3lxTE0xbGFuRW10ZHBGdUlCeFNDZ2JOcmNMaDBVc2Fhcjk1NXpNaWRHYXF0M3RrMUR3S1NFNUhCdzlianIwcTNqMW5NODZWVnViQjU5QllMbkNkQUJDYUJNV1lWWHNVSFVXSmVDRXlHQ0Fsd2dvNEFKcURj0gF3QVVfeXFMTTFsYW5FbXRkcEZ1SUJ4U0NnYk5yY0xoMFVzYWFyOTU1ek1pZEdhcXQzdGsxRHdLU0U1SEJ3OWJqcjBxM2oxbk04NlZWdWJCNTlCWUxuQ2RBQkNhQk1XWVZYc1VIVVdKZUNFeUdDQWx3Z280QUpxRGM?oc=5"
+   ]
+  },
+  "207940": {
+   "text": "알테오젠 약품의 원료 위탁생산을 맡는다는 소식이 전해졌다.",
+   "sources": [
+    "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5QRDg1cEVPYTF6UmlNZmpOa0h5TFJEbjJSdXNaMk9JSlR3M2FaQXhDajlqVm5jY1lQb2FBSVN6THM1VWlnTW9IWGVsWjMxYnQzbHhWcHFB?oc=5",
+    "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1DU2RDc0FZLTFnRWZNSmlGbG9nLThhQlllZXFJMUp5RjBuOUdVNVpKNFdlRExhTFFBbUVnUUc0dDREWTQyYThSLTYtaWdPZkdEVFEwNkZ2dHdJRHBTT09wVNIBYEFVX3lxTE1DU2RDc0FZLTFnRWZNSmlGbG9nLThhQlllZXFJMUp5RjBuOUdVNVpKNFdlRExhTFFBbUVnUUc0dDREWTQyYThSLTYtaWdPZkdEVFEwNkZ2dHdJRHBTT09wVA?oc=5"
+   ]
+  }
+ }
+}
