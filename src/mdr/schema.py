@@ -1,0 +1,191 @@
+"""raw.json과 commentary.json 검사. 문제 목록을 돌려주고, 비어 있으면 통과다."""
+from __future__ import annotations
+
+import math
+from datetime import date
+
+NO_REASON = "뚜렷한 이유 확인 안 됨"
+
+RAW_KEYS = ["date", "generated_at", "temperature", "us", "kr", "semis", "calendar", "news"]
+US_KEYS = ["session_date", "closed", "sectors", "movers", "earnings_reported", "earnings_upcoming", "rating_changes"]
+KR_KEYS = ["session_date", "closed", "sectors", "movers", "flows", "disclosures", "rating_changes"]
+FLOW_KEYS = ["foreign_buy", "foreign_sell", "inst_buy", "inst_sell"]
+STOCK_KEYS = ["ticker", "name", "market", "sector", "close", "change_pct", "volume", "volume_ratio", "flags"]
+SUMMARY_KEYS = ["us_summary", "kr_summary", "semis_summary", "institutions_summary"]
+BANNED = ["매수하세요", "매도하세요", "사세요", "파세요", "매수 추천", "매도 추천"]
+
+
+def _is_number(value) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def _is_iso_date(value) -> bool:
+    try:
+        return isinstance(value, str) and len(value) == 10 and bool(date.fromisoformat(value))
+    except ValueError:
+        return False
+
+
+def _is_https(value) -> bool:
+    return isinstance(value, str) and value.startswith("https://")
+
+
+def _check_stocks(where: str, stocks, problems: list[str]) -> None:
+    if not isinstance(stocks, list):
+        problems.append(f"{where}: 목록이 아님")
+        return
+    for s in stocks:
+        if not isinstance(s, dict) or not isinstance(s.get("ticker"), str) or not s.get("ticker"):
+            problems.append(f"{where}: ticker 없는 항목")
+            continue
+        t = s["ticker"]
+        missing = [k for k in STOCK_KEYS if k not in s]
+        if missing:
+            problems.append(f"{where} {t}: 항목 없음 {missing}")
+        if not _is_number(s.get("close")):
+            problems.append(f"{where} {t}: close가 숫자가 아님")
+        if not _is_number(s.get("change_pct")):
+            problems.append(f"{where} {t}: change_pct가 숫자가 아님")
+        if not isinstance(s.get("flags"), list):
+            problems.append(f"{where} {t}: flags가 목록이 아님")
+
+
+def _check_urls(where: str, items, problems: list[str]) -> None:
+    if not isinstance(items, list):
+        problems.append(f"{where}: 목록이 아님")
+        return
+    for item in items:
+        if not isinstance(item, dict):
+            problems.append(f"{where}: 항목 모양이 틀림")
+        elif item.get("url") and not _is_https(item.get("url")):
+            problems.append(f"{where} {item.get('ticker', '')}: https 주소가 아님")
+
+
+def validate_raw(raw) -> list[str]:
+    if not isinstance(raw, dict):
+        return ["raw: 객체가 아님"]
+    problems = [f"raw: '{k}' 없음" for k in RAW_KEYS if k not in raw]
+    if problems:
+        return problems
+
+    if not _is_iso_date(raw["date"]):
+        problems.append("raw: date 형식이 YYYY-MM-DD가 아님")
+
+    if not isinstance(raw["temperature"], list):
+        problems.append("temperature: 목록이 아님")
+    else:
+        for t in raw["temperature"]:
+            if not isinstance(t, dict) or not {"key", "name", "value", "change_pct"} <= set(t):
+                problems.append("temperature: 항목 모양이 틀림")
+            elif any(t[k] is not None and not _is_number(t[k]) for k in ("value", "change_pct")):
+                problems.append(f"temperature {t['key']}: 숫자가 아님")
+
+    for name, keys in (("us", US_KEYS), ("kr", KR_KEYS)):
+        market = raw[name]
+        if not isinstance(market, dict):
+            problems.append(f"{name}: 객체가 아님")
+            continue
+        missing = [k for k in keys if k not in market]
+        if missing:
+            problems.append(f"{name}: 항목 없음 {missing}")
+            continue
+        if not _is_iso_date(market["session_date"]):
+            problems.append(f"{name}: session_date 형식이 틀림")
+        if not isinstance(market["closed"], bool):
+            problems.append(f"{name}: closed가 참/거짓이 아님")
+        _check_stocks(f"{name}.movers", market["movers"], problems)
+        if market["closed"] is True and market["movers"]:
+            problems.append(f"{name}: closed인데 movers가 비어 있지 않음")
+        _check_urls(f"{name}.rating_changes", market["rating_changes"], problems)
+
+    kr = raw["kr"] if isinstance(raw["kr"], dict) else {}
+    if "flows" in kr:
+        flows = kr["flows"]
+        if not isinstance(flows, dict) or any(not isinstance(flows.get(k), list) for k in FLOW_KEYS):
+            problems.append("kr.flows: 모양이 틀림")
+    if "disclosures" in kr:
+        _check_urls("kr.disclosures", kr["disclosures"], problems)
+
+    semis = raw["semis"]
+    if not isinstance(semis, dict) or "stocks" not in semis:
+        problems.append("semis: 모양이 틀림")
+    else:
+        _check_stocks("semis.stocks", semis["stocks"], problems)
+
+    if not isinstance(raw["calendar"], list):
+        problems.append("calendar: 목록이 아님")
+
+    news = raw["news"]
+    if not isinstance(news, dict):
+        problems.append("news: 객체가 아님")
+    else:
+        for ticker, items in news.items():
+            if not isinstance(items, list):
+                problems.append(f"news {ticker}: 목록이 아님")
+                continue
+            for item in items:
+                if not isinstance(item, dict) or not _is_https(item.get("url")) or not item.get("title"):
+                    problems.append(f"news {ticker}: 제목이 없거나 https 주소가 아님")
+    return problems
+
+
+def allowed_tickers(raw: dict) -> set[str]:
+    stocks = raw["us"]["movers"] + raw["kr"]["movers"] + raw["semis"]["stocks"]
+    return {s["ticker"] for s in stocks}
+
+
+def allowed_urls(raw: dict) -> set[str]:
+    urls = {item["url"] for items in raw["news"].values() for item in items}
+    for group in (raw["us"]["rating_changes"], raw["kr"]["rating_changes"], raw["kr"]["disclosures"]):
+        urls |= {item["url"] for item in group if item.get("url")}
+    return urls
+
+
+def validate_commentary(c, raw: dict) -> list[str]:
+    """raw는 validate_raw를 통과한 것이어야 한다."""
+    if not isinstance(c, dict):
+        return ["commentary: 객체가 아님"]
+    problems: list[str] = []
+    texts: list[tuple[str, str]] = []
+
+    if c.get("date") != raw["date"]:
+        problems.append(f"commentary: date가 {raw['date']}가 아님({c.get('date')!r})")
+
+    headline = c.get("headline")
+    if (not isinstance(headline, list) or len(headline) != 3
+            or any(not isinstance(h, str) or not h.strip() for h in headline)):
+        problems.append("commentary: headline은 비어 있지 않은 글 3개여야 함")
+    else:
+        texts += [("headline", h) for h in headline]
+
+    for key in SUMMARY_KEYS:
+        if not isinstance(c.get(key), str):
+            problems.append(f"commentary: {key}가 글이 아님")
+        else:
+            texts.append((key, c[key]))
+
+    reasons = c.get("reasons")
+    if not isinstance(reasons, dict):
+        problems.append("commentary: reasons가 객체가 아님")
+    else:
+        tickers, urls = allowed_tickers(raw), allowed_urls(raw)
+        for ticker, reason in reasons.items():
+            if ticker not in tickers:
+                problems.append(f"reasons {ticker}: raw에 없는 종목")
+                continue
+            if (not isinstance(reason, dict) or not isinstance(reason.get("text"), str)
+                    or not reason["text"].strip() or not isinstance(reason.get("sources"), list)):
+                problems.append(f"reasons {ticker}: text·sources 모양이 틀림")
+                continue
+            texts.append((f"reasons {ticker}", reason["text"]))
+            unknown = [u for u in reason["sources"] if u not in urls]
+            if unknown:
+                problems.append(f"reasons {ticker}: raw에 없는 출처 주소 {len(unknown)}개")
+            if not reason["sources"] and reason["text"] != NO_REASON:
+                problems.append(f"reasons {ticker}: 출처가 없으면 글은 '{NO_REASON}'이어야 함")
+
+    for where, text in texts:
+        for word in BANNED:
+            if word in text:
+                problems.append(f"{where}: 금지 문구 '{word}'")
+    return problems

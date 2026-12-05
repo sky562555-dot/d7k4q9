@@ -1,0 +1,53 @@
+import pytest
+
+from helpers import sample_commentary, sample_raw
+from mdr.schema import validate_commentary
+
+RAW = sample_raw()
+
+
+def test_valid_commentary_passes():
+    assert validate_commentary(sample_commentary(), RAW) == []
+    assert validate_commentary(sample_commentary(kr_closed=True), sample_raw(kr_closed=True)) == []
+
+
+@pytest.mark.parametrize("mutate, word", [
+    (lambda c: c.update(date="2025-12-31"), "date"),
+    (lambda c: c.update(headline=["a", "b"]), "headline"),
+    (lambda c: c.update(headline=["a", "b", " "]), "headline"),
+    (lambda c: c.update(us_summary=None), "us_summary"),
+    (lambda c: c.pop("semis_summary"), "semis_summary"),
+    (lambda c: c["reasons"].update(ZZZZ={"text": "x", "sources": []}), "ZZZZ"),
+    (lambda c: c["reasons"]["NVDA"].update(sources=["https://evil.example/x"]), "NVDA"),
+    (lambda c: c["reasons"]["NVDA"].update(text="추측", sources=[]), "NVDA"),
+    (lambda c: c["reasons"]["NVDA"].update(text=""), "NVDA"),
+    (lambda c: c["reasons"].update(NVDA="그냥 글"), "NVDA"),
+    (lambda c: c.update(reasons=[]), "reasons"),
+    (lambda c: c.update(us_summary="지금 사세요"), "사세요"),
+    (lambda c: c["reasons"]["NVDA"].update(text="매수 추천 종목"), "매수 추천"),
+    (lambda c: c["headline"].__setitem__(0, "오늘은 파세요"), "파세요"),
+])
+def test_invalid_commentary_reports(mutate, word):
+    c = sample_commentary()
+    mutate(c)
+    problems = validate_commentary(c, RAW)
+    assert any(word in p for p in problems), problems
+
+
+def test_non_dict_or_missing_keys_do_not_raise():
+    assert validate_commentary([], RAW) != []
+    assert validate_commentary({}, RAW) != []
+    assert validate_commentary(None, RAW) != []
+    assert validate_commentary("text", RAW) != []
+
+
+def test_semis_only_stock_may_have_reason():
+    c = sample_commentary()
+    c["reasons"]["AMD"] = {"text": "뚜렷한 이유 확인 안 됨", "sources": []}
+    assert validate_commentary(c, RAW) == []
+
+
+def test_disclosure_url_is_an_allowed_source():
+    c = sample_commentary()
+    c["reasons"]["005930"]["sources"] = ["https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251230000001"]
+    assert validate_commentary(c, RAW) == []
