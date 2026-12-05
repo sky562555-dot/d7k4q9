@@ -84,3 +84,36 @@ def test_alert_message():
     assert m["Subject"] == "[시장 일일 보고서] 2026-12-08 보고서 없음"
     assert "글쓰기 미실행" in body(m) and "오늘 보고서는 발행되지 않았습니다." in body(m)
     assert m["To"] == "me@x.com"
+
+
+def test_smtp_error_never_carries_addresses(monkeypatch):
+    import smtplib
+    from email.message import EmailMessage
+    from mdr import mailer
+
+    class Boom:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def login(self, u, p): pass
+        def send_message(self, msg, to_addrs):
+            raise smtplib.SMTPRecipientsRefused({"friend@x.com": (550, b"no")})
+    monkeypatch.setattr(mailer.smtplib, "SMTP_SSL", Boom)
+    with pytest.raises(RuntimeError) as err:
+        mailer.send(EmailMessage(), ["friend@x.com"], "me@x.com", "pw")
+    assert "friend@x.com" not in str(err.value) and err.value.__cause__ is None and err.value.__suppress_context__
+
+
+def test_send_returns_number_refused(monkeypatch, capsys):
+    from email.message import EmailMessage
+    from mdr import mailer
+
+    class Partial:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def login(self, u, p): pass
+        def send_message(self, msg, to_addrs): return {"b@x.com": (550, b"no")}
+    monkeypatch.setattr(mailer.smtplib, "SMTP_SSL", Partial)
+    assert mailer.send(EmailMessage(), ["a@x.com", "b@x.com"], "me@x.com", "pw") == 1
+    assert "@" not in capsys.readouterr().out

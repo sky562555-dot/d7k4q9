@@ -21,6 +21,8 @@ from mdr.schema import validate_raw
 REPO_ROOT = Path(__file__).resolve().parents[2]
 REPO_CONFIG = REPO_ROOT / "config.yaml"
 REPO_CALENDAR = REPO_ROOT / "calendar.yaml"
+US_INDEXES = {"sp500", "nasdaq", "dow", "sox"}
+KR_INDEXES = {"kospi", "kosdaq"}
 EMPTY_FLOWS = {"foreign_buy": [], "foreign_sell": [], "inst_buy": [], "inst_sell": []}
 
 
@@ -47,13 +49,29 @@ def _dedupe(stocks: list[dict]) -> list[dict]:
     return out
 
 
+def _fix_lagging_indexes(temperature: list[dict], us_session: date | None, kr_session: date | None) -> None:
+    """지수 값이 그 시장의 마지막 거래일보다 오래됐으면 등락률을 비운다(한국 지수는 먼저 한국거래소 값을 찾는다)."""
+    for t in temperature:
+        when = t.get("date")
+        if not when:
+            continue
+        if t["key"] in KR_INDEXES and kr_session and when < kr_session.isoformat():
+            quote = kr.index_quote(kr_session, t["key"])
+            if quote:
+                t["value"], t["change_pct"], t["date"] = quote[0], quote[1], kr_session.isoformat()
+            else:
+                t["change_pct"] = None
+        elif t["key"] in US_INDEXES and us_session and when < us_session.isoformat():
+            t["change_pct"] = None
+
+
 def build_raw(today: date, cfg: dict, prev_raw: dict | None, root: Path = Path(".")) -> dict:
     scr = cfg["screen"]
     limit = int(cfg["news"]["per_ticker"])
-    temperature = market.fetch_temperature(cfg)
+    temperature = market.fetch_temperature(cfg, before=today)
 
     # 미국
-    us_df, us_session = us.fetch_us(us.us_universe(cfg), cfg)
+    us_df, us_session = us.fetch_us(us.us_universe(cfg), cfg, before=today)
     us_closed = _same_session(prev_raw, "us", us_session)
     us_all = screen.annotate(us_df, scr)
     us_movers = [] if us_closed else screen.to_stock_dicts(screen.flag_stocks(us_df, scr))
@@ -65,15 +83,17 @@ def build_raw(today: date, cfg: dict, prev_raw: dict | None, root: Path = Path("
     else:
         reported, upcoming = events.us_earnings(us_watch, us_session)
         ratings = events.us_rating_changes(us_watch, us_session)
-        sectors = market.fetch_us_sectors(cfg)
+        sectors = market.fetch_us_sectors(cfg, before=today)
 
     # 한국
-    kr_session = kr.last_session()
+    kr_session = kr.last_session(before=today)
     if kr_session is not None:
         kr_uni, kr_source = kr.kr_universe(kr_session, cfg, Path(root) / "data" / "kr_universe.json")
     else:
         kr_uni, kr_source = pd.DataFrame(columns=kr.UNIVERSE_COLUMNS), "none"
-    kr_df, price_session = kr.fetch_kr(kr_uni, cfg)
+    kr_df, price_session = kr.fetch_kr(kr_uni, cfg, before=today)
+    if len(kr_uni) and len(kr_df) == 0:
+        kr_source = "none"  # 종목 목록은 있는데 가격을 받지 못함
     kr_session = price_session or kr_session
     kr_closed = _same_session(prev_raw, "kr", kr_session)
     kr_all = screen.annotate(kr_df, scr) if len(kr_df) else kr_df
@@ -95,7 +115,8 @@ def build_raw(today: date, cfg: dict, prev_raw: dict | None, root: Path = Path("
     if kr_watch:
         all_news.update(news.collect_news(kr_watch, kr_session, limit))
 
-    sox = next((t["change_pct"] for t in temperature if t["key"] == "sox"), None)
+    _fix_lagging_indexes(temperature, us_session, kr_session)
+    sox = None if us_closed else next((t["change_pct"] for t in temperature if t["key"] == "sox"), None)
     fallback_day = previous_report_date(today).isoformat()
     return {
         "date": today.isoformat(),
@@ -127,6 +148,9 @@ def main(argv: list[str] | None = None) -> int:
     if not is_report_day(today):
         print(f"{today}: 발행 요일이 아님(화~토만). 아무것도 하지 않음.")
         return 0
+    if today != today_kst():
+        print(f"{today}: 오늘 날짜가 아님. 지난 날짜는 다시 모을 수 없음(시세는 항상 지금 기준).")
+        return 1
 
     prev_path = data_dir(previous_report_date(today), root) / "raw.json"
     try:

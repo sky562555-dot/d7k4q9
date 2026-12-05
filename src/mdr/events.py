@@ -112,6 +112,8 @@ def kr_disclosures(stocks: list[dict], session: date, api_key: str | None) -> li
                 "page_no": str(page), "page_count": "100",
             })
             if doc.get("status") != "000":
+                if doc.get("status") != "013":  # 013 = 조회된 자료 없음
+                    print(f"[events] 공시 응답 상태 {doc.get('status')}")
                 break
             for row in doc.get("list") or []:
                 code = str(row.get("stock_code") or "").strip()

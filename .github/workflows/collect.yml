@@ -1,16 +1,12 @@
 name: collect
 on:
   schedule:
-    - cron: "15 21 * * 1-5"   # 한국 시간 화~토 06:15
+    - cron: "30 21 * * 1-5"   # 한국 시간 화~토 06:30 (미국 겨울 마감 30분 뒤)
   workflow_dispatch:
-    inputs:
-      date:
-        description: "보고서 날짜 YYYY-MM-DD (비우면 오늘)"
-        required: false
 permissions:
   contents: write
 concurrency:
-  group: market-daily-git
+  group: market-daily-collect
   cancel-in-progress: false
 jobs:
   collect:
@@ -18,6 +14,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 대기하다 시작해도 가장 최근 상태에서 돈다(중복 발송·헛알림 방지)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -29,13 +27,7 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           KRX_ID: ${{ secrets.KRX_ID }}
           KRX_PW: ${{ secrets.KRX_PW }}
-          REPORT_DATE: ${{ inputs.date }}
-        run: |
-          if [ -n "$REPORT_DATE" ]; then
-            python -m mdr.collect --date "$REPORT_DATE"
-          else
-            python -m mdr.collect
-          fi
+        run: python -m mdr.collect
       - name: 저장
         run: |
           git config user.name "github-actions[bot]"

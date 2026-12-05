@@ -121,3 +121,11 @@ def test_universe_survives_missing_nasdaq_table_and_adds_extras():
 def test_universe_requires_sp500_table():
     with pytest.raises(ValueError):
         parse_universe("<html><table><tr><th>Year</th></tr><tr><td>1</td></tr></table></html>", NDX_HTML)
+
+
+def test_bar_dated_on_or_after_report_day_is_ignored(monkeypatch):
+    # 장중에 돌리면 오늘 날짜의 미완성 봉이 온다: 보고서 날짜 이후 봉은 버린다
+    patch(monkeypatch, {t: BASE + [100.0, 110.0] for t in UNIVERSE.ticker})
+    df, session = fetch_us(UNIVERSE, CFG, before=date(2026, 12, 4))
+    assert session == date(2026, 12, 3)
+    assert df.set_index("ticker").loc["AAA", "close"] == 100.0

@@ -80,3 +80,12 @@ def test_monday_is_skipped(tmp_path, sent):
 def test_diagnose_none_when_sent(tmp_path):
     write_json(day(tmp_path) / "sent.json", {"sent_at": "x", "recipient_count": 1})
     assert diagnose(D, tmp_path) is None
+
+
+def test_crash_while_diagnosing_still_alerts(tmp_path, monkeypatch):
+    box = []
+    monkeypatch.setattr(check.mailer, "send", lambda msg, to, user, pw: box.append(msg))
+    monkeypatch.setattr(check, "diagnose", lambda d, root: (_ for _ in ()).throw(TypeError("x")))
+    env = {"GMAIL_USER": "me@x.com", "GMAIL_APP_PASSWORD": "pw", "OWNER_EMAIL": "me@x.com"}
+    assert check.run(date(2026, 1, 1), env, tmp_path) == "alerted"
+    assert "점검 오류" in box[0].get_content()

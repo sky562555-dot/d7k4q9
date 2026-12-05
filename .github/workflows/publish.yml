@@ -12,7 +12,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: market-daily-git
+  group: market-daily-publish
   cancel-in-progress: false
 jobs:
   publish:
@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 대기하다 시작해도 가장 최근 상태에서 돈다(중복 발송·헛알림 방지)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

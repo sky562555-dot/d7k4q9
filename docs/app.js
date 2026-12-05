@@ -168,7 +168,7 @@ function renderKR(panel, r) {
   const kr = r.kr;
   summary(panel, r.commentary.kr_summary);
   if (kr.closed) { panel.appendChild(el("p", "closed", "휴장")); return; }
-  if (kr.source === "none") panel.appendChild(el("p", "empty", "오늘은 한국 종목 목록을 받지 못해 일부 표가 비어 있습니다."));
+  if (kr.source === "none") panel.appendChild(el("p", "empty", "오늘은 한국 종목 자료를 받지 못해 표가 비어 있습니다."));
   if (kr.source === "cache") panel.appendChild(el("p", "empty", "종목 목록과 업종은 지난번에 받아 둔 자료를 썼습니다."));
   if (kr.sectors.length) block(panel, "업종 지도 (코스피)", heat(kr.sectors));
   if (kr.movers.length) block(panel, `급등락 · 거래량 급증 (${kr.movers.length}종목)`, moversTable(kr.movers, r));
@@ -234,6 +234,9 @@ function render(r) {
     box.appendChild(el("div", "n", t.name));
     box.appendChild(el("div", "v", num(t.value, 2)));
     box.appendChild(el("div", "c " + tone(t.change_pct), pct(t.change_pct)));
+    if (typeof t.date === "string" && DATE_RE.test(t.date)) {
+      box.appendChild(el("div", "d", `${Number(t.date.slice(5, 7))}/${Number(t.date.slice(8, 10))} 기준`));
+    }
     temps.appendChild(box);
   });
   const renderers = { us: renderUS, kr: renderKR, semis: renderSemis, inst: renderInst, cal: renderCal };

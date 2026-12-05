@@ -37,11 +37,12 @@ KR_ROWS = [
 def fakes(monkeypatch, tmp_path):
     state = {"us_session": US_SESSION, "kr_session": KR_SESSION, "kr_source": "krx", "news_for": []}
     monkeypatch.setattr(us, "us_universe", lambda cfg=None: pd.DataFrame({"ticker": [r[0] for r in US_ROWS], "name": [r[1] for r in US_ROWS], "sector": [r[3] for r in US_ROWS]}))
-    monkeypatch.setattr(us, "fetch_us", lambda uni, cfg: (table(US_ROWS), state["us_session"]))
-    monkeypatch.setattr(market, "fetch_temperature", lambda cfg: [
+    monkeypatch.setattr(us, "fetch_us", lambda uni, cfg, before=None: (table(US_ROWS), state["us_session"]))
+    monkeypatch.setattr(collect, "today_kst", lambda: TODAY)
+    monkeypatch.setattr(market, "fetch_temperature", lambda cfg, before=None: [
         {"key": k, "name": n, "value": 100.0, "change_pct": 1.5 if k == "sox" else 0.1} for k, n, _ in cfg["temperature"]])
-    monkeypatch.setattr(market, "fetch_us_sectors", lambda cfg: [{"name": "기술", "change_pct": 1.0}])
-    monkeypatch.setattr(kr, "last_session", lambda: state["kr_session"])
+    monkeypatch.setattr(market, "fetch_us_sectors", lambda cfg, before=None: [{"name": "기술", "change_pct": 1.0}])
+    monkeypatch.setattr(kr, "last_session", lambda before=None: state["kr_session"])
 
     def universe(session, cfg, cache):
         if state["kr_source"] == "none":
@@ -50,7 +51,7 @@ def fakes(monkeypatch, tmp_path):
                              "market": [r[2] for r in KR_ROWS], "sector": [r[3] for r in KR_ROWS]}), state["kr_source"]
 
     monkeypatch.setattr(kr, "kr_universe", universe)
-    monkeypatch.setattr(kr, "fetch_kr", lambda uni, cfg: (table(KR_ROWS), state["kr_session"]) if len(uni) else (table([]), None))
+    monkeypatch.setattr(kr, "fetch_kr", lambda uni, cfg, before=None: (table(KR_ROWS), state["kr_session"]) if len(uni) else (table([]), None))
     monkeypatch.setattr(kr, "fetch_flows", lambda session: {"foreign_buy": [{"ticker": "005930", "name": "삼성전자", "net_value": 5}], "foreign_sell": [], "inst_buy": [], "inst_sell": []})
     monkeypatch.setattr(kr, "kr_sectors", lambda session: [{"name": "전기전자", "change_pct": 2.0}])
     monkeypatch.setattr(events, "us_rating_changes", lambda stocks, session: [{"ticker": "NVDA", "name": "Nvidia", "firm": "F", "action": "up", "from_grade": "Hold", "to_grade": "Buy", "target_price": 160.0, "url": "https://finance.yahoo.com/quote/NVDA/analysis/"}])
@@ -149,3 +150,38 @@ def test_main_uses_previous_report_to_detect_holiday(fakes, tmp_path, monkeypatc
     assert main(["--date", "2026-12-08"]) == 0
     raw = json.loads((tmp_path / "data" / "2026-12-08" / "raw.json").read_text(encoding="utf-8"))
     assert raw["us"]["closed"] is True and raw["kr"]["closed"] is False
+
+
+def test_lagging_index_is_replaced_from_krx_or_blanked(fakes, tmp_path, monkeypatch):
+    monkeypatch.setattr(market, "fetch_temperature", lambda cfg, before=None: [
+        {"key": "sox", "name": "필라델피아 반도체", "value": 5000.0, "change_pct": 1.5, "date": "2026-12-07"},
+        {"key": "kospi", "name": "코스피", "value": 2500.0, "change_pct": 3.0, "date": "2026-12-04"},
+        {"key": "kosdaq", "name": "코스닥", "value": 800.0, "change_pct": 3.0, "date": "2026-12-04"},
+    ])
+    monkeypatch.setattr(kr, "index_quote", lambda session, key: (2400.0, -4.0) if key == "kospi" else None)
+    temp = {t["key"]: t for t in build_raw(TODAY, CFG, None, tmp_path)["temperature"]}
+    assert (temp["kospi"]["value"], temp["kospi"]["change_pct"], temp["kospi"]["date"]) == (2400.0, -4.0, "2026-12-07")
+    assert temp["kosdaq"]["change_pct"] is None and temp["kosdaq"]["date"] == "2026-12-04"
+    assert temp["sox"]["change_pct"] == 1.5
+
+
+def test_closed_us_market_blanks_semis_index_change(fakes, tmp_path):
+    prev = {"us": {"session_date": "2026-12-07"}, "kr": {"session_date": "2026-12-04"}}
+    raw = build_raw(TODAY, CFG, prev, tmp_path)
+    assert raw["us"]["closed"] is True and raw["semis"]["index_change_pct"] is None
+
+
+def test_report_day_bars_are_excluded_everywhere(fakes, tmp_path, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(us, "fetch_us", lambda uni, cfg, before=None: (seen.setdefault("us", before), (table(US_ROWS), US_SESSION))[1])
+    monkeypatch.setattr(kr, "last_session", lambda before=None: (seen.setdefault("ks", before), KR_SESSION)[1])
+    monkeypatch.setattr(kr, "fetch_kr", lambda uni, cfg, before=None: (seen.setdefault("kr", before), (table(KR_ROWS), KR_SESSION))[1])
+    build_raw(TODAY, CFG, None, tmp_path)
+    assert seen == {"us": TODAY, "ks": TODAY, "kr": TODAY}
+
+
+def test_main_refuses_a_date_that_is_not_today(fakes, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(collect, "today_kst", lambda: date(2026, 12, 9))
+    assert main(["--date", "2026-12-08"]) == 1
+    assert not (tmp_path / "data").exists()

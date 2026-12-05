@@ -57,3 +57,10 @@ def test_validate_does_not_mutate():
     before = copy.deepcopy(raw)
     validate_raw(raw)
     assert raw == before
+
+
+def test_session_on_or_after_report_date_is_rejected():
+    from helpers import sample_raw
+    raw = sample_raw()
+    raw["us"]["session_date"] = raw["date"]
+    assert any("session_date" in p for p in validate_raw(raw))

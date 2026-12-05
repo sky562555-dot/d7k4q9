@@ -32,6 +32,7 @@ section, .panel { background: var(--card); border: 1px solid var(--line); border
 .temp .n { font-size: 12px; color: var(--sub); }
 .temp .v { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .temp .c { font-size: 13px; font-variant-numeric: tabular-nums; }
+.temp .d { font-size: 11px; color: var(--sub); }
 .up { color: var(--up); } .down { color: var(--down); } .flat { color: var(--sub); }
 .tabs { display: flex; gap: 6px; margin-top: 16px; overflow-x: auto; padding-bottom: 2px; }
 .tabs button {

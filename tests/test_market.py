@@ -26,7 +26,7 @@ def test_temperature_keys_follow_config(monkeypatch):
     assert [t["key"] for t in out] == [
         "sp500", "nasdaq", "dow", "sox", "kospi", "kosdaq", "usdkrw", "us10y", "wti", "vix",
     ]
-    assert out[0] == {"key": "sp500", "name": "S&P500", "value": 101.0, "change_pct": 1.0}
+    assert out[0] == {"key": "sp500", "name": "S&P500", "value": 101.0, "change_pct": 1.0, "date": "2026-12-04"}
 
 
 def test_temperature_item_missing_is_null_not_crash(monkeypatch):
@@ -35,7 +35,7 @@ def test_temperature_item_missing_is_null_not_crash(monkeypatch):
     del closes["CL=F"]
     patch(monkeypatch, closes)
     out = {t["key"]: t for t in fetch_temperature(CFG)}
-    assert out["vix"] == {"key": "vix", "name": "VIX", "value": None, "change_pct": None}
+    assert out["vix"] == {"key": "vix", "name": "VIX", "value": None, "change_pct": None, "date": None}
     assert out["wti"]["value"] is None and out["sp500"]["value"] == 101.0
 
 
@@ -44,3 +44,11 @@ def test_us_sectors(monkeypatch):
     patch(monkeypatch, closes)
     out = fetch_us_sectors(CFG)
     assert len(out) == 11 and out[0] == {"name": "기술", "change_pct": -2.0}
+
+
+def test_temperature_items_carry_their_own_date(monkeypatch):
+    from datetime import date
+    patch(monkeypatch, all_symbols((99.0, 100.0, 101.0)))
+    items = fetch_temperature(CFG)
+    assert all(t["date"] == "2026-12-04" for t in items)
+    assert all(t["date"] == "2026-12-03" for t in fetch_temperature(CFG, before=date(2026, 12, 4)))

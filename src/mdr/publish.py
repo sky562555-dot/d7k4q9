@@ -30,6 +30,8 @@ def load_inputs(d: date, root: Path) -> tuple[dict | None, object | None, list[s
     except ValueError:
         return None, None, ["raw.json: JSON이 깨짐"]
     problems = validate_raw(raw)
+    if not problems and raw["date"] != d.isoformat():
+        problems = [f"raw.json: date가 폴더 날짜({d})와 다름"]
     if problems:
         return raw, None, problems
     if not c_path.exists():
@@ -39,6 +41,14 @@ def load_inputs(d: date, root: Path) -> tuple[dict | None, object | None, list[s
     except ValueError:
         return raw, "broken", ["commentary.json: JSON이 깨짐"]
     return raw, commentary, validate_commentary(commentary, raw)
+
+
+def need(env: Mapping[str, str], key: str) -> str:
+    """GitHub Actions는 등록하지 않은 비밀값을 빈 글로 넘긴다."""
+    value = env[key].strip()
+    if not value:
+        raise RuntimeError(f"{key} 값이 비어 있음")
+    return value
 
 
 def run(d: date, env: Mapping[str, str], root: Path = Path(".")) -> str:
@@ -55,19 +65,20 @@ def run(d: date, env: Mapping[str, str], root: Path = Path(".")) -> str:
     if raw is None or commentary is None:
         return "no_commentary"
 
-    user, password = env["GMAIL_USER"], env["GMAIL_APP_PASSWORD"]
-    recipients = mailer.parse_recipients(env.get("RECIPIENTS"), env["OWNER_EMAIL"])
-    dashboard_url = env["DASHBOARD_URL"]
+    user, password = need(env, "GMAIL_USER"), need(env, "GMAIL_APP_PASSWORD")
+    recipients = mailer.parse_recipients(env.get("RECIPIENTS"), need(env, "OWNER_EMAIL"))
+    dashboard_url = need(env, "DASHBOARD_URL")
 
+    # 메일이 나간 뒤에만 대시보드에 올린다: 메일은 실패했는데 화면에만 보고서가 뜨는 일을 막는다
     report = build_report(raw, commentary)
-    write_json(root / "docs" / "data" / d.isoformat() / "report.json", report)
-    update_index(root / "docs" / "data" / "index.json", d)
 
     with tempfile.TemporaryDirectory() as tmp:
         xlsx = build_workbook(report, Path(tmp) / "report.xlsx")
         msg = mailer.build_report_message(report, xlsx, user, dashboard_url)
-        mailer.send(msg, recipients, user, password)
-    write_json(day / "sent.json", {"sent_at": now_kst_iso(), "recipient_count": len(recipients)})
+        refused = mailer.send(msg, recipients, user, password) or 0
+    write_json(day / "sent.json", {"sent_at": now_kst_iso(), "recipient_count": len(recipients) - refused})
+    write_json(root / "docs" / "data" / d.isoformat() / "report.json", report)
+    update_index(root / "docs" / "data" / "index.json", d)
     return "sent"
 
 

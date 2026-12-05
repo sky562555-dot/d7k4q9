@@ -64,9 +64,16 @@ def build_alert_message(d: date, reason: str, sender: str) -> EmailMessage:
     return msg
 
 
-def send(msg: EmailMessage, to_addrs: list[str], user: str, password: str) -> None:
-    """to_addrs 전원에게 보낸다. 머리글의 To는 보내는 사람뿐이라 서로의 주소가 보이지 않는다."""
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as smtp:
-        smtp.login(user, password)
-        smtp.send_message(msg, to_addrs=to_addrs)
-    print(f"[mail] {msg['Subject']} → {len(to_addrs)}명")
+def send(msg: EmailMessage, to_addrs: list[str], user: str, password: str) -> int:
+    """to_addrs 전원에게 보낸다. 머리글의 To는 보내는 사람뿐이라 서로의 주소가 보이지 않는다.
+
+    거절된 수신자 수를 돌려준다. 오류 글에는 주소가 들어 있을 수 있어 종류 이름만 남긴다(공개 로그).
+    """
+    try:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60) as smtp:
+            smtp.login(user, password)
+            refused = len(smtp.send_message(msg, to_addrs=to_addrs) or {})
+    except smtplib.SMTPException as exc:
+        raise RuntimeError(f"메일 전송 실패: {type(exc).__name__}") from None
+    print(f"[mail] {msg['Subject']} → {len(to_addrs) - refused}명" + (f" (거절 {refused}명)" if refused else ""))
+    return refused

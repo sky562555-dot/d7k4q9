@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import re
 from datetime import date
 
 NO_REASON = "뚜렷한 이유 확인 안 됨"
@@ -13,6 +14,8 @@ FLOW_KEYS = ["foreign_buy", "foreign_sell", "inst_buy", "inst_sell"]
 STOCK_KEYS = ["ticker", "name", "market", "sector", "close", "change_pct", "volume", "volume_ratio", "flags"]
 SUMMARY_KEYS = ["us_summary", "kr_summary", "semis_summary", "institutions_summary"]
 BANNED = ["매수하세요", "매도하세요", "사세요", "파세요", "매수 추천", "매도 추천"]
+BANNED_RE = re.compile(r"(매수|매도)\S{0,2}\s*(추천|권장|권유)|(사야|팔아야)\s*(한다|합니다|할|됩니다|된다)")
+CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 
 
 def _is_number(value) -> bool:
@@ -91,6 +94,8 @@ def validate_raw(raw) -> list[str]:
             continue
         if not _is_iso_date(market["session_date"]):
             problems.append(f"{name}: session_date 형식이 틀림")
+        elif _is_iso_date(raw["date"]) and market["session_date"] >= raw["date"]:
+            problems.append(f"{name}: session_date가 보고서 날짜보다 앞이 아님(끝나지 않은 장)")
         if not isinstance(market["closed"], bool):
             problems.append(f"{name}: closed가 참/거짓이 아님")
         _check_stocks(f"{name}.movers", market["movers"], problems)
@@ -163,6 +168,9 @@ def validate_commentary(c, raw: dict) -> list[str]:
             problems.append(f"commentary: {key}가 글이 아님")
         else:
             texts.append((key, c[key]))
+    for key, name in (("us_summary", "us"), ("kr_summary", "kr")):
+        if isinstance(c.get(key), str) and not c[key].strip() and not raw[name]["closed"]:
+            problems.append(f"commentary: {key}가 비어 있음(장이 열린 날)")
 
     reasons = c.get("reasons")
     if not isinstance(reasons, dict):
@@ -174,7 +182,8 @@ def validate_commentary(c, raw: dict) -> list[str]:
                 problems.append(f"reasons {ticker}: raw에 없는 종목")
                 continue
             if (not isinstance(reason, dict) or not isinstance(reason.get("text"), str)
-                    or not reason["text"].strip() or not isinstance(reason.get("sources"), list)):
+                    or not reason["text"].strip() or not isinstance(reason.get("sources"), list)
+                    or any(not isinstance(u, str) for u in reason["sources"])):
                 problems.append(f"reasons {ticker}: text·sources 모양이 틀림")
                 continue
             texts.append((f"reasons {ticker}", reason["text"]))
@@ -188,4 +197,9 @@ def validate_commentary(c, raw: dict) -> list[str]:
         for word in BANNED:
             if word in text:
                 problems.append(f"{where}: 금지 문구 '{word}'")
+        found = BANNED_RE.search(text)
+        if found and not any(word in text for word in BANNED):
+            problems.append(f"{where}: 금지 문구 '{found.group(0)}'")
+        if CONTROL_RE.search(text):
+            problems.append(f"{where}: 제어 문자가 들어 있음")
     return problems

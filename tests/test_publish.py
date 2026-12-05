@@ -109,3 +109,35 @@ def test_main_exit_codes(tmp_path, sent, monkeypatch):
     stale["date"] = "2025-12-31"
     write_json(tmp_path / "data/2026-01-01/commentary.json", stale)
     assert main(["--date", "2026-01-01", "--root", str(tmp_path)]) == 1
+
+
+def test_blank_secret_is_an_error_before_anything(tmp_path, sent):
+    seed(tmp_path)
+    for key in ("GMAIL_USER", "GMAIL_APP_PASSWORD", "OWNER_EMAIL"):
+        with pytest.raises(RuntimeError):
+            run(D, dict(ENV, **{key: "  "}), tmp_path)
+    assert sent == [] and not (tmp_path / "docs").exists()
+
+
+def test_mail_failure_leaves_no_dashboard_files(tmp_path, monkeypatch):
+    seed(tmp_path)
+    def boom(*a):
+        raise RuntimeError("SMTPAuthenticationError")
+    monkeypatch.setattr(publish.mailer, "send", boom)
+    with pytest.raises(RuntimeError):
+        run(D, ENV, tmp_path)
+    assert not (tmp_path / "docs").exists() and not (tmp_path / "data/2026-01-01/sent.json").exists()
+
+
+def test_raw_filed_under_another_date_is_invalid(tmp_path, sent):
+    day = tmp_path / "data" / "2026-01-02"
+    write_json(day / "raw.json", sample_raw())
+    write_json(day / "commentary.json", sample_commentary())
+    assert run(date(2026, 1, 2), ENV, tmp_path) == "invalid" and sent == []
+
+
+def test_refused_recipients_are_not_counted(tmp_path, monkeypatch):
+    seed(tmp_path)
+    monkeypatch.setattr(publish.mailer, "send", lambda msg, to, user, pw: 1)
+    run(D, ENV, tmp_path)
+    assert json.loads((tmp_path / "data/2026-01-01/sent.json").read_text(encoding="utf-8"))["recipient_count"] == 2

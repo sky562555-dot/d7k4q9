@@ -102,14 +102,19 @@ def us_universe(cfg: dict | None = None) -> pd.DataFrame:
     return parse_universe(sp.text, ndx_html, (cfg or {}).get("us_extra"))
 
 
-def summarize(data: pd.DataFrame, ticker: str) -> dict | None:
-    """한 종목의 마지막 종가·등락률·거래량 통계. 자료가 모자라면 None."""
+def summarize(data: pd.DataFrame, ticker: str, before: date | None = None) -> dict | None:
+    """한 종목의 마지막 종가·등락률·거래량 통계. 자료가 모자라면 None.
+
+    before(보고서 날짜)가 있으면 그 날짜 이후의 봉은 버린다: 장중에 돌렸을 때 끝나지 않은 봉이 섞이지 않게.
+    """
     if data.empty or ticker not in data.columns.get_level_values(0):
         return None
     frame = data[ticker]
     if "Close" not in frame.columns:
         return None
     closes = frame["Close"].dropna()
+    if before is not None and len(closes):
+        closes = closes[[d.date() < before for d in closes.index]]
     if len(closes) < 2 or float(closes.iloc[-2]) == 0:
         return None
     volumes = frame["Volume"].reindex(closes.index) if "Volume" in frame.columns else pd.Series(dtype=float)
@@ -126,11 +131,11 @@ def summarize(data: pd.DataFrame, ticker: str) -> dict | None:
     }
 
 
-def fetch_us(universe: pd.DataFrame, cfg: dict) -> tuple[pd.DataFrame, date]:
+def fetch_us(universe: pd.DataFrame, cfg: dict, before: date | None = None) -> tuple[pd.DataFrame, date]:
     """(Task 3 입력 열을 갖춘 표, 마지막 거래일). 자료가 빠진 종목은 건너뛴다."""
     tickers = list(universe["ticker"])
     data = yf_download(tickers, "1y")
-    stats = {t: summarize(data, t) for t in tickers}
+    stats = {t: summarize(data, t, before) for t in tickers}
     last_dates = [s["last_date"] for s in stats.values() if s]
     if not last_dates:
         raise MissingDataError("미국 가격 자료를 하나도 받지 못함")

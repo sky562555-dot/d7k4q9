@@ -14,7 +14,7 @@ from pathlib import Path
 from mdr import mailer
 from mdr.days import data_dir, is_report_day, now_kst_iso, today_kst
 from mdr.merge import write_json
-from mdr.publish import load_inputs
+from mdr.publish import load_inputs, need
 
 NO_RAW = "수집 실패: 오늘 자료가 만들어지지 않았습니다."
 NO_COMMENTARY = "글쓰기 미실행: Claude 예약 작업이 글을 올리지 않았습니다(구독 사용량 한도 또는 실행 실패)."
@@ -41,15 +41,18 @@ def run(d: date, env: Mapping[str, str], root: Path = Path(".")) -> str:
     root = Path(root)
     if not is_report_day(d):
         return "not_report_day"
-    reason = diagnose(d, root)
+    try:
+        reason = diagnose(d, root)
+    except Exception as exc:  # 점검이 죽어도 알림은 나가야 한다
+        reason = f"점검 오류: {type(exc).__name__}"
     if reason is None:
         return "ok"
     marker = data_dir(d, root) / "alert.json"
     if marker.exists():
         return "already_alerted"
-    user = env["GMAIL_USER"]
+    user = need(env, "GMAIL_USER")
     msg = mailer.build_alert_message(d, reason, user)
-    mailer.send(msg, [env["OWNER_EMAIL"]], user, env["GMAIL_APP_PASSWORD"])
+    mailer.send(msg, [need(env, "OWNER_EMAIL")], user, need(env, "GMAIL_APP_PASSWORD"))
     write_json(marker, {"sent_at": now_kst_iso(), "reason": reason})
     return "alerted"
 

@@ -73,3 +73,10 @@ def test_formula_like_text_is_not_a_formula(tmp_path):
     wb = load_workbook(build_workbook(build_report(raw, sample_commentary()), tmp_path / "f.xlsx"))
     cell = wb["미국 급등락"]["B2"]
     assert cell.data_type == "s"  # 글 칸으로 저장돼 엑셀이 수식으로 실행하지 않는다
+
+
+def test_control_characters_do_not_break_the_workbook(tmp_path):
+    rep = build_report(sample_raw(), sample_commentary())
+    rep["commentary"]["us_summary"] = "상승\x0b마감"
+    wb = load_workbook(build_workbook(rep, tmp_path / "c.xlsx"))
+    assert any(c.value == "상승마감" for row in wb["요약"].iter_rows() for c in row)

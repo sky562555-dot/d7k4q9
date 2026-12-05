@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from openpyxl import Workbook
+from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
@@ -27,6 +28,8 @@ def _put(ws, row: int, col: int, value, link: str | None = None):
     cell = ws.cell(row=row, column=col)
     if value is None:
         return cell
+    if isinstance(value, str):
+        value = ILLEGAL_CHARACTERS_RE.sub("", value)
     cell.value = value
     if isinstance(value, str):
         cell.data_type = "s"  # '='로 시작하는 글이 수식이 되지 않게 한다

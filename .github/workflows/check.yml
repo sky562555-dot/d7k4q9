@@ -1,7 +1,7 @@
 name: check
 on:
   schedule:
-    - cron: "10 22 * * 1-5"   # 한국 시간 화~토 07:10
+    - cron: "25 22 * * 1-5"   # 한국 시간 화~토 07:25
   workflow_dispatch:
     inputs:
       date:
@@ -10,7 +10,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: market-daily-git
+  group: market-daily-check
   cancel-in-progress: false
 jobs:
   check:
@@ -18,11 +18,23 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 대기하다 시작해도 가장 최근 상태에서 돈다(중복 발송·헛알림 방지)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: 발행이 돌고 있으면 기다림
+        env:
+          REPORT_DATE: ${{ inputs.date }}
+        run: |
+          D="${REPORT_DATE:-$(TZ=Asia/Seoul date +%F)}"
+          for i in 1 2 3 4 5 6; do
+            if [ -f "data/$D/commentary.json" ] && [ ! -f "data/$D/sent.json" ] && [ ! -f "data/$D/alert.json" ]; then
+              sleep 60; git pull -q --rebase || true
+            fi
+          done
       - name: 점검
         env:
           PYTHONPATH: src
