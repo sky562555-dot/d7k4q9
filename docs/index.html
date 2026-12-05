@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>시장 일일 보고서</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>시장 일일 보고서</h1>
+    <nav class="datenav" aria-label="날짜 이동">
+      <button id="prev" type="button" aria-label="이전 보고서">◀</button>
+      <select id="dates" aria-label="보고서 날짜"></select>
+      <button id="next" type="button" aria-label="다음 보고서">▶</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p id="status" class="status" role="status">불러오는 중…</p>
+
+  <div id="report" hidden>
+    <p id="basis" class="basis"></p>
+
+    <section aria-labelledby="h-headline">
+      <h2 id="h-headline">오늘의 3줄 요약</h2>
+      <ol id="headline" class="headline"></ol>
+    </section>
+
+    <section aria-labelledby="h-temp">
+      <h2 id="h-temp">시장 온도</h2>
+      <div id="temperature" class="temps"></div>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="보고서 구역">
+      <button type="button" role="tab" data-tab="us" aria-selected="true">미국</button>
+      <button type="button" role="tab" data-tab="kr" aria-selected="false">한국</button>
+      <button type="button" role="tab" data-tab="semis" aria-selected="false">반도체</button>
+      <button type="button" role="tab" data-tab="inst" aria-selected="false">기관 전망</button>
+      <button type="button" role="tab" data-tab="cal" aria-selected="false">일정</button>
+    </div>
+
+    <div id="panel-us" class="panel" role="tabpanel"></div>
+    <div id="panel-kr" class="panel" role="tabpanel" hidden></div>
+    <div id="panel-semis" class="panel" role="tabpanel" hidden></div>
+    <div id="panel-inst" class="panel" role="tabpanel" hidden></div>
+    <div id="panel-cal" class="panel" role="tabpanel" hidden></div>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>투자 판단은 본인 책임이며, 이 자료는 정보 제공용입니다.</p>
+  <p>숫자는 공개 시세 자료에서 자동으로 모았고, 설명 글은 AI가 기사 제목을 바탕으로 썼습니다. 출처 링크로 직접 확인하세요.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

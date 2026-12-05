@@ -1,0 +1,243 @@
+{
+ "date": "2026-01-01",
+ "generated_at": "2026-01-01T06:20:00+09:00",
+ "temperature": [
+  {
+   "key": "sp500",
+   "name": "S&P500",
+   "value": 100.0,
+   "change_pct": -1.0
+  },
+  {
+   "key": "nasdaq",
+   "name": "나스닥",
+   "value": 101.0,
+   "change_pct": -0.7
+  },
+  {
+   "key": "dow",
+   "name": "다우",
+   "value": 102.0,
+   "change_pct": -0.4
+  },
+  {
+   "key": "sox",
+   "name": "필라델피아 반도체",
+   "value": 103.0,
+   "change_pct": -0.1
+  },
+  {
+   "key": "kospi",
+   "name": "코스피",
+   "value": 104.0,
+   "change_pct": 0.2
+  },
+  {
+   "key": "kosdaq",
+   "name": "코스닥",
+   "value": 105.0,
+   "change_pct": 0.5
+  },
+  {
+   "key": "usdkrw",
+   "name": "원/달러",
+   "value": 106.0,
+   "change_pct": 0.8
+  },
+  {
+   "key": "us10y",
+   "name": "미국 10년 금리",
+   "value": 107.0,
+   "change_pct": 1.1
+  },
+  {
+   "key": "wti",
+   "name": "WTI 유가",
+   "value": 108.0,
+   "change_pct": 1.4
+  },
+  {
+   "key": "vix",
+   "name": "VIX",
+   "value": 109.0,
+   "change_pct": 1.7
+  }
+ ],
+ "us": {
+  "session_date": "2025-12-31",
+  "closed": false,
+  "sectors": [
+   {
+    "name": "기술",
+    "change_pct": 1.2
+   },
+   {
+    "name": "에너지",
+    "change_pct": -0.8
+   }
+  ],
+  "movers": [
+   {
+    "ticker": "NVDA",
+    "name": "Nvidia",
+    "market": "US",
+    "sector": "기술",
+    "close": 140.5,
+    "change_pct": 6.1,
+    "volume": 1000,
+    "volume_ratio": 1.2,
+    "flags": [
+     "top_gainer",
+     "big_move"
+    ]
+   },
+   {
+    "ticker": "XYZ",
+    "name": "Xyz Corp",
+    "market": "US",
+    "sector": "금융",
+    "close": 20.0,
+    "change_pct": -5.5,
+    "volume": 1000,
+    "volume_ratio": 1.2,
+    "flags": [
+     "top_loser",
+     "big_move"
+    ]
+   }
+  ],
+  "earnings_reported": [],
+  "earnings_upcoming": [
+   {
+    "ticker": "MU",
+    "name": "Micron",
+    "date": "2026-01-02",
+    "eps_actual": null,
+    "eps_estimate": 1.5
+   }
+  ],
+  "rating_changes": [
+   {
+    "ticker": "NVDA",
+    "name": "Nvidia",
+    "firm": "Example Securities",
+    "action": "up",
+    "from_grade": "Hold",
+    "to_grade": "Buy",
+    "target_price": 160.0,
+    "url": "https://example.com/rating/nvda"
+   }
+  ]
+ },
+ "kr": {
+  "session_date": "2025-12-30",
+  "closed": true,
+  "sectors": [],
+  "movers": [],
+  "flows": {
+   "foreign_buy": [],
+   "foreign_sell": [],
+   "inst_buy": [],
+   "inst_sell": []
+  },
+  "disclosures": [],
+  "rating_changes": []
+ },
+ "semis": {
+  "index_change_pct": 1.9,
+  "stocks": [
+   {
+    "ticker": "NVDA",
+    "name": "Nvidia",
+    "market": "US",
+    "sector": "기술",
+    "close": 140.5,
+    "change_pct": 6.1,
+    "volume": 1000,
+    "volume_ratio": 1.2,
+    "flags": [
+     "top_gainer",
+     "big_move"
+    ]
+   },
+   {
+    "ticker": "AMD",
+    "name": "AMD",
+    "market": "US",
+    "sector": "기술",
+    "close": 120.0,
+    "change_pct": 0.4,
+    "volume": 1000,
+    "volume_ratio": 1.2,
+    "flags": []
+   },
+   {
+    "ticker": "005930",
+    "name": "삼성전자",
+    "market": "KOSPI",
+    "sector": "전기전자",
+    "close": 71000.0,
+    "change_pct": 5.2,
+    "volume": 1000,
+    "volume_ratio": 1.2,
+    "flags": [
+     "top_gainer",
+     "big_move"
+    ]
+   }
+  ]
+ },
+ "calendar": [
+  {
+   "date": "2026-01-03",
+   "country": "US",
+   "title": "고용 보고서"
+  }
+ ],
+ "news": {
+  "NVDA": [
+   {
+    "title": "Nvidia jumps on AI demand",
+    "url": "https://example.com/news/nvda1",
+    "source": "Example News",
+    "published": "2026-01-01T05:00:00+09:00"
+   }
+  ],
+  "XYZ": [],
+  "AMD": [],
+  "005930": [
+   {
+    "title": "삼성전자 자사주 매입",
+    "url": "https://example.com/news/sec1",
+    "source": "예시일보",
+    "published": "2025-12-31T18:00:00+09:00"
+   }
+  ]
+ },
+ "commentary": {
+  "date": "2026-01-01",
+  "model": "claude-sonnet-5-5",
+  "headline": [
+   "미국 기술주 강세",
+   "반도체 지수 상승",
+   "이번 주 고용 보고서 대기"
+  ],
+  "us_summary": "기술 섹터가 상승을 이끌었다.",
+  "kr_summary": "",
+  "semis_summary": "반도체 지수가 올랐다.",
+  "institutions_summary": "Example Securities가 Nvidia 의견을 올렸다.",
+  "reasons": {
+   "NVDA": {
+    "text": "AI 수요 기대와 투자의견 상향이 겹쳤다.",
+    "sources": [
+     "https://example.com/news/nvda1",
+     "https://example.com/rating/nvda"
+    ]
+   },
+   "XYZ": {
+    "text": "뚜렷한 이유 확인 안 됨",
+    "sources": []
+   }
+  }
+ }
+}
