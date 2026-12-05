@@ -14,7 +14,7 @@ FLOW_KEYS = ["foreign_buy", "foreign_sell", "inst_buy", "inst_sell"]
 STOCK_KEYS = ["ticker", "name", "market", "sector", "close", "change_pct", "volume", "volume_ratio", "flags"]
 SUMMARY_KEYS = ["us_summary", "kr_summary", "semis_summary", "institutions_summary"]
 BANNED = ["매수하세요", "매도하세요", "사세요", "파세요", "매수 추천", "매도 추천"]
-BANNED_RE = re.compile(r"(매수|매도)\S{0,2}\s*(추천|권장|권유)|(사야|팔아야)\s*(한다|합니다|할|됩니다|된다)")
+BANNED_RE = re.compile(r"(?<![가-힣])(매수|매도)[를은는도]?\s*(추천|권장|권유)|(?<![가-힣])(사야|팔아야)\s*(한다|합니다|됩니다|된다)")
 CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 
 

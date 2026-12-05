@@ -49,9 +49,16 @@ def _dedupe(stocks: list[dict]) -> list[dict]:
     return out
 
 
-def _fix_lagging_indexes(temperature: list[dict], us_session: date | None, kr_session: date | None) -> None:
-    """지수 값이 그 시장의 마지막 거래일보다 오래됐으면 등락률을 비운다(한국 지수는 먼저 한국거래소 값을 찾는다)."""
+def _fix_lagging_indexes(temperature: list[dict], us_session: date | None, kr_session: date | None,
+                         us_closed: bool = False, kr_closed: bool = False) -> None:
+    """지수 값이 그 시장의 마지막 거래일보다 오래됐으면 등락률을 비운다(한국 지수는 먼저 한국거래소 값을 찾는다).
+
+    휴장인 시장의 지수도 등락률을 비운다: 지난 거래일의 등락을 오늘 것처럼 읽지 않게.
+    """
     for t in temperature:
+        if (t["key"] in US_INDEXES and us_closed) or (t["key"] in KR_INDEXES and kr_closed):
+            t["change_pct"] = None
+            continue
         when = t.get("date")
         if not when:
             continue
@@ -115,7 +122,7 @@ def build_raw(today: date, cfg: dict, prev_raw: dict | None, root: Path = Path("
     if kr_watch:
         all_news.update(news.collect_news(kr_watch, kr_session, limit))
 
-    _fix_lagging_indexes(temperature, us_session, kr_session)
+    _fix_lagging_indexes(temperature, us_session, kr_session, us_closed, kr_closed)
     sox = None if us_closed else next((t["change_pct"] for t in temperature if t["key"] == "sox"), None)
     fallback_day = previous_report_date(today).isoformat()
     return {

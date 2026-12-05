@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 import tempfile
@@ -71,6 +72,11 @@ def run(d: date, env: Mapping[str, str], root: Path = Path(".")) -> str:
 
     # 메일이 나간 뒤에만 대시보드에 올린다: 메일은 실패했는데 화면에만 보고서가 뜨는 일을 막는다
     report = build_report(raw, commentary)
+    try:
+        json.dumps(report, allow_nan=False)
+    except ValueError:
+        print("발행 중단: 글에 NaN 같은 쓸 수 없는 값이 있음")
+        return "invalid"
 
     with tempfile.TemporaryDirectory() as tmp:
         xlsx = build_workbook(report, Path(tmp) / "report.xlsx")

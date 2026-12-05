@@ -1,4 +1,4 @@
-"""[실행] 07:10 점검. 보고서가 안 나갔으면 보고서는 보내지 않고 본인에게 알림만 보낸다.
+"""[실행] 07:25 점검. 보고서가 안 나갔으면 보고서는 보내지 않고 본인에게 알림만 보낸다.
 
     python -m mdr.check [--date YYYY-MM-DD] [--root 폴더]
 """
@@ -28,6 +28,8 @@ def diagnose(d: date, root: Path = Path(".")) -> str | None:
     if (data_dir(d, root) / "sent.json").exists():
         return None
     raw, commentary, problems = load_inputs(d, root)
+    if raw is not None and not problems and raw["us"]["closed"] and raw["kr"]["closed"]:
+        return None  # 두 시장 모두 휴장: 보고서가 없는 것이 정상
     if raw is None or (problems and commentary is None):
         return NO_RAW if not problems else NO_RAW + " (" + "; ".join(problems[:3]) + ")"
     if commentary is None:

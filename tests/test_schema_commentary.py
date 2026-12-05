@@ -79,3 +79,10 @@ def test_control_characters_are_rejected():
     raw, c = sample_raw(), sample_commentary()
     c["us_summary"] = "상승\x0b마감"
     assert any("제어 문자" in p for p in validate_commentary(c, raw))
+
+
+@pytest.mark.parametrize("text", ["되사야 할 물량이 남았다", "순매수 권장 종목은 없다", "공매도 권유 논란", "매수세가 유입됐다", "매도 물량이 쏟아졌다"])
+def test_ordinary_market_prose_is_not_banned(text):
+    raw, c = sample_raw(), sample_commentary()
+    c["headline"][0] = text
+    assert validate_commentary(c, raw) == []

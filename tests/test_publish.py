@@ -141,3 +141,12 @@ def test_refused_recipients_are_not_counted(tmp_path, monkeypatch):
     monkeypatch.setattr(publish.mailer, "send", lambda msg, to, user, pw: 1)
     run(D, ENV, tmp_path)
     assert json.loads((tmp_path / "data/2026-01-01/sent.json").read_text(encoding="utf-8"))["recipient_count"] == 2
+
+
+def test_nan_in_commentary_is_invalid_before_any_mail(tmp_path, sent):
+    c = sample_commentary()
+    c["extra"] = float("nan")
+    day = tmp_path / "data" / "2026-01-01"
+    write_json(day / "raw.json", sample_raw())
+    (day / "commentary.json").write_text(json.dumps(c, ensure_ascii=False), encoding="utf-8")
+    assert run(D, ENV, tmp_path) == "invalid" and sent == []

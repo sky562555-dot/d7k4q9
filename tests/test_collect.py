@@ -185,3 +185,14 @@ def test_main_refuses_a_date_that_is_not_today(fakes, tmp_path, monkeypatch):
     monkeypatch.setattr(collect, "today_kst", lambda: date(2026, 12, 9))
     assert main(["--date", "2026-12-08"]) == 1
     assert not (tmp_path / "data").exists()
+
+
+def test_closed_market_indexes_have_no_change(fakes, tmp_path, monkeypatch):
+    monkeypatch.setattr(market, "fetch_temperature", lambda cfg, before=None: [
+        {"key": "sox", "name": "필라델피아 반도체", "value": 5000.0, "change_pct": 1.5, "date": "2026-12-07"},
+        {"key": "kospi", "name": "코스피", "value": 2500.0, "change_pct": 3.0, "date": "2026-12-07"},
+    ])
+    prev = {"us": {"session_date": "2026-12-07"}, "kr": {"session_date": "2026-12-04"}}
+    temp = {t["key"]: t for t in build_raw(TODAY, CFG, prev, tmp_path)["temperature"]}
+    assert temp["sox"]["change_pct"] is None and temp["sox"]["value"] == 5000.0
+    assert temp["kospi"]["change_pct"] == 3.0

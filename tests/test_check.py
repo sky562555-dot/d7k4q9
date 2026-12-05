@@ -89,3 +89,11 @@ def test_crash_while_diagnosing_still_alerts(tmp_path, monkeypatch):
     env = {"GMAIL_USER": "me@x.com", "GMAIL_APP_PASSWORD": "pw", "OWNER_EMAIL": "me@x.com"}
     assert check.run(date(2026, 1, 1), env, tmp_path) == "alerted"
     assert "점검 오류" in box[0].get_content()
+
+
+def test_no_alert_when_both_markets_were_closed(tmp_path, monkeypatch):
+    raw = sample_raw(kr_closed=True)
+    raw["us"]["closed"] = True
+    raw["us"]["movers"] = []
+    write_json(tmp_path / "data/2026-01-01/raw.json", raw)
+    assert diagnose(date(2026, 1, 1), tmp_path) is None
