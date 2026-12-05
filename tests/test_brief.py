@@ -144,3 +144,15 @@ def test_build_survives_malformed_issue_shapes(tmp_path):
         write_json(day / "draft.json", draft)
         assert brief.main(["build", raw["date"], "--root", str(tmp_path / str(n))]) == 1
         assert not (day / "commentary.json").exists()
+
+
+def test_url_command_prints_addresses_for_ids_and_flags_unknown(tmp_path, capsys):
+    raw = sample_raw()
+    by_url = {u: k for k, u in brief.source_ids(raw).items()}
+    write_json(tmp_path / "data" / raw["date"] / "raw.json", raw)
+    chips = by_url["https://example.com/issue/chips"]
+    assert brief.main(["url", raw["date"], chips, "s999", "--root", str(tmp_path)]) == 1
+    out = capsys.readouterr().out
+    assert f"{chips} https://example.com/issue/chips" in out and "s999 없는 번호" in out
+    assert brief.main(["url", raw["date"], chips, "--root", str(tmp_path)]) == 0
+    assert brief.main(["url", "2026-01-02", chips, "--root", str(tmp_path)]) == 2      # raw.json 없음

@@ -52,3 +52,10 @@ KRX 로그인 완료.
 - 재발행 방지: `publish` 수동 재실행 → 로그 `2026-12-05: already_sent`, sent.json 그대로, 메일 없음.
 - 예약 작업의 커밋 작성자는 `Claude <noreply@anthropic.com>`이어야 한다(실행 환경의 훅이 요구).
 - 미확인: 구독 사용량이 한 번에 얼마나 줄었는지, 평일 예약 시각의 실제 도착 시각. 3일 시험에서 본다.
+
+## 이슈 탭 사전 시험 (2026-12-05)
+
+- 후보 RSS 27곳의 응답과 robots.txt 확인. Claude-User 허용 + https 링크: 한국경제, 매일경제, 전자신문, Korea Herald, BBC, Investing.com, TechCrunch, Fortune.
+  연합뉴스·CNBC·NPR·Ars Technica·Semafor는 Claude-User 차단, MarketWatch는 전체 차단, AP·Guardian·SBS Biz 피드는 403, 야후 파이낸스·서울경제 피드는 404.
+- 클라우드 예약 작업에서 WebFetch로 기사 11건 열기: 0건 성공(17초). 8곳은 환경의 네트워크 허용 목록 밖(`getaddrinfo ENOTFOUND`), 매일경제·BBC·조선비즈는 `Claude Code is unable to fetch from …`.
+- 실제 피드로 `collect_issues` 실행: 80건(한국경제 24, 전자신문 11, BBC 10, TechCrunch 10, Investing.com 10, Fortune 9, 매일경제 6).

@@ -41,6 +41,11 @@ Claude가 만들어 드립니다. 만들 때 이 저장소 연결(읽기·쓰기
 - Claude 계정에 GitHub 연결이 필요합니다(https://claude.ai/code). 저장소는 이것 하나만 고르면 됩니다.
 - 예약 작업이 `main`에 직접 올릴 수 있어야 합니다. 작업 브랜치(`claude/...`)에만 올리도록 막혀 있으면 그 제한을 풉니다.
 
+- 도구에 `WebFetch`가 들어 있어야 이슈 기사 본문을 읽습니다.
+- 클라우드 환경(Default)의 네트워크 접근 설정에 아래 언론사 도메인을 허용해야 합니다. 허용하지 않아도 보고서는 나가지만 이슈 요약이 모두 "제목 기준"이 됩니다.
+  `www.hankyung.com`, `www.mk.co.kr`, `www.etnews.com`, `www.koreaherald.com`, `www.bbc.co.uk`, `www.bbc.com`, `www.investing.com`, `techcrunch.com`, `fortune.com`
+- 이슈 후보를 가져오는 언론사 목록은 `config.yaml`의 `issue_feeds`입니다. robots.txt가 Claude-User를 막는 곳은 넣지 않습니다.
+
 ## 하루 흐름 (한국 시간)
 
 | 시각 | 하는 일 |
@@ -48,7 +53,7 @@ Claude가 만들어 드립니다. 만들 때 이 저장소 연결(읽기·쓰기
 | 06:30 | 숫자 수집 (GitHub) |
 | 06:55 | 해설 글 작성 (Claude) |
 | 글이 올라오면 바로 | 검사 → 메일 발송 → 대시보드 갱신 |
-| 07:25 | 메일이 안 나갔으면 본인에게만 "보고서 없음" 알림 |
+| 07:40 | 메일이 안 나갔으면 본인에게만 "보고서 없음" 알림 |
 
 ## 받는 사람 바꾸기
 

@@ -2,6 +2,7 @@
 
     python3 -m mdr.brief show  <날짜> [--root 폴더]   raw.json을 읽기 쉬운 글로 보여 준다(출처는 번호로)
     python3 -m mdr.brief build <날짜> [--root 폴더]   draft.json의 출처 번호를 주소로 바꿔 commentary.json을 만든다
+    python3 -m mdr.brief url   <날짜> s301 s305 …      번호의 주소를 보여 준다(이슈 기사 본문을 읽을 때)
 
 출처 주소는 길고 뜻 없는 글자라 손으로 옮기면 틀린다. 작업자는 번호(s1, s2 …)만 쓰고,
 주소로 바꾸는 일과 검사는 build가 한다. 검사에 떨어지면 commentary.json을 만들지 않는다.
@@ -186,13 +187,27 @@ def build(day: Path) -> int:
     return 0
 
 
+def urls(day: Path, refs: list[str]) -> int:
+    raw = _load_raw(day)
+    if raw is None:
+        print("raw.json이 없거나 깨졌음")
+        return 2
+    ids = source_ids(raw)
+    for ref in refs:
+        print(f"{ref} {ids[ref]}" if ref in ids else f"{ref} 없는 번호")
+    return 0 if all(ref in ids for ref in refs) else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["show", "build"])
+    parser.add_argument("command", choices=["show", "build", "url"])
     parser.add_argument("date")
+    parser.add_argument("refs", nargs="*")
     parser.add_argument("--root", default=".")
     args = parser.parse_args(argv)
     day = Path(args.root) / "data" / args.date
+    if args.command == "url":
+        return urls(day, args.refs)
     return show(day) if args.command == "show" else build(day)
 
 
