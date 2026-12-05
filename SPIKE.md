@@ -59,3 +59,4 @@ KRX 로그인 완료.
   연합뉴스·CNBC·NPR·Ars Technica·Semafor는 Claude-User 차단, MarketWatch는 전체 차단, AP·Guardian·SBS Biz 피드는 403, 야후 파이낸스·서울경제 피드는 404.
 - 클라우드 예약 작업에서 WebFetch로 기사 11건 열기: 0건 성공(17초). 8곳은 환경의 네트워크 허용 목록 밖(`getaddrinfo ENOTFOUND`), 매일경제·BBC·조선비즈는 `Claude Code is unable to fetch from …`.
 - 실제 피드로 `collect_issues` 실행: 80건(한국경제 24, 전자신문 11, BBC 10, TechCrunch 10, Investing.com 10, Fortune 9, 매일경제 6).
+- 허용 목록 추가 뒤 재시험(같은 날): 한국경제·전자신문·Korea Herald·Investing.com·TechCrunch·Fortune 6곳은 본문이 읽힘(19초). 매일경제·BBC는 허용 목록에 있어도 `Claude Code is unable to fetch from …`로 실패 → 이 두 곳 기사는 "제목 기준"으로 나간다. 도메인은 `www`까지 정확히 넣어야 한다(`hankyung.com`만으로는 안 됨).
