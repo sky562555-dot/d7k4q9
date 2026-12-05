@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+*.xlsx
+.env
+.superpowers/
+.pytest_cache/
+.claude/
+설계서.md
+구현계획.md

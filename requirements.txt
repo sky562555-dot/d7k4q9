@@ -1,0 +1,9 @@
+yfinance
+pykrx
+pandas
+lxml
+requests
+feedparser
+openpyxl
+PyYAML
+pytest
