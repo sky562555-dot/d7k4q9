@@ -34,6 +34,9 @@ def test_build_turns_ids_into_urls_and_result_validates(tmp_path):
     draft = sample_commentary()
     for reason in draft["reasons"].values():
         reason["sources"] = [by_url[u] for u in reason["sources"]]
+    for issue in draft["issues"]:
+        issue["sources"] = [by_url[u] for u in issue["sources"]]
+    draft["headline_sources"] = [[by_url[u] for u in line] for line in draft["headline_sources"]]
     day = tmp_path / "data" / raw["date"]
     write_json(day / "raw.json", raw)
     write_json(day / "draft.json", draft)
@@ -74,3 +77,70 @@ def test_show_says_when_both_markets_are_closed(tmp_path, capsys):
     write_json(tmp_path / "data" / raw["date"] / "raw.json", raw)
     assert brief.main(["show", raw["date"], "--root", str(tmp_path)]) == 3
     assert "휴장" in capsys.readouterr().out
+
+
+# ---- 이슈 후보 ----
+
+def _ids_draft(raw):
+    by_url = {u: k for k, u in brief.source_ids(raw).items()}
+    draft = sample_commentary()
+    for reason in draft["reasons"].values():
+        reason["sources"] = [by_url[u] for u in reason["sources"]]
+    for issue in draft["issues"]:
+        issue["sources"] = [by_url[u] for u in issue["sources"]]
+    draft["headline_sources"] = [[by_url[u] for u in line] for line in draft["headline_sources"]]
+    return draft, by_url
+
+
+def test_issue_candidates_get_ids_after_existing_ones():
+    raw = sample_raw()
+    without = dict(raw)
+    del without["issues"]
+    old, new = brief.source_ids(without), brief.source_ids(raw)
+    assert {k: new[k] for k in old} == old                              # 기존 번호는 그대로
+    assert [new[f"s{len(old) + 1}"], new[f"s{len(old) + 2}"]] == [i["url"] for i in raw["issues"]]
+
+
+def test_brief_lists_issue_candidates_by_id_with_source_and_language():
+    raw = sample_raw()
+    text = brief.render(raw)
+    by_url = {u: k for k, u in brief.source_ids(raw).items()}
+    assert "## 이슈 후보" in text and "https://" not in text
+    line = next(l for l in text.splitlines() if "Chip export rules tightened" in l)
+    assert f"[{by_url['https://example.com/issue/chips']}]" in line and "Example Wire" in line and "en" in line
+
+
+def test_brief_without_issue_candidates_says_none():
+    raw = sample_raw()
+    raw["issues"] = []
+    assert "이슈 후보 없음" in brief.render(raw)
+
+
+def test_build_refuses_unknown_id_in_issue_or_headline_sources(tmp_path, capsys):
+    raw = sample_raw()
+    for spoil in ("issue", "headline"):
+        draft, _ = _ids_draft(raw)
+        if spoil == "issue":
+            draft["issues"][0]["sources"] = ["s999"]
+        else:
+            draft["headline_sources"][2] = ["s998"]
+        day = tmp_path / spoil / "data" / raw["date"]
+        write_json(day / "raw.json", raw)
+        write_json(day / "draft.json", draft)
+        assert brief.main(["build", raw["date"], "--root", str(tmp_path / spoil)]) == 1
+        assert not (day / "commentary.json").exists()
+    out = capsys.readouterr().out
+    assert "s999" in out and "s998" in out
+
+
+def test_build_survives_malformed_issue_shapes(tmp_path):
+    raw = sample_raw()
+    for n, bad in enumerate(("글", [3], [{"sources": "s1"}], [{"sources": [["s1"]]}])):
+        draft, _ = _ids_draft(raw)
+        draft["issues"] = bad
+        draft["headline_sources"] = bad
+        day = tmp_path / str(n) / "data" / raw["date"]
+        write_json(day / "raw.json", raw)
+        write_json(day / "draft.json", draft)
+        assert brief.main(["build", raw["date"], "--root", str(tmp_path / str(n))]) == 1
+        assert not (day / "commentary.json").exists()

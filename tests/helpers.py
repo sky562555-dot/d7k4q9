@@ -104,4 +104,9 @@ def sample_commentary(kr_closed: bool = False) -> dict:
         "semis_summary": "반도체 지수가 올랐다.",
         "institutions_summary": "Example Securities가 Nvidia 의견을 올렸다.",
         "reasons": reasons,
+        "headline_sources": [["https://example.com/news/nvda1"], ["https://example.com/issue/chips"], []],
+        "issues": [
+            {"title_ko": "미국, 반도체 수출 규정 강화", "summary": "미국 정부가 반도체 수출 규정을 더 조였다. 장비 업체에 영향이 있을 수 있다.",
+             "category": "AI·반도체", "basis": "본문", "sources": ["https://example.com/issue/chips"]},
+        ],
     }

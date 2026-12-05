@@ -86,3 +86,72 @@ def test_ordinary_market_prose_is_not_banned(text):
     raw, c = sample_raw(), sample_commentary()
     c["headline"][0] = text
     assert validate_commentary(c, raw) == []
+
+
+# ---- 이슈와 3줄 요약의 근거 ----
+
+def _issue(**over):
+    item = {"title_ko": "한은, 기준금리 동결", "summary": "한국은행이 기준금리를 그대로 뒀다.",
+            "category": "정책·금리", "basis": "제목", "sources": ["https://example.com/issue/rate"]}
+    item.update(over)
+    return item
+
+
+def _with_issues(items):
+    c = sample_commentary()
+    c["issues"] = items
+    return c
+
+
+def test_issues_and_headline_sources_pass():
+    raw = sample_raw()
+    assert validate_commentary(sample_commentary(), raw) == []
+    assert validate_commentary(_with_issues([_issue(), _issue(sources=["https://example.com/issue/chips"])]), raw) == []
+    assert validate_commentary(_with_issues([]), raw) == []            # 이슈 0건도 발행된다
+
+
+def test_old_format_without_issue_keys_still_passes():
+    c = sample_commentary()
+    del c["issues"], c["headline_sources"]
+    assert validate_commentary(c, sample_raw()) == []
+
+
+def test_old_raw_without_issue_candidates_rejects_issue_sources():
+    raw = sample_raw()
+    del raw["issues"]
+    c = sample_commentary()
+    assert any("issues" in p for p in validate_commentary(c, raw))
+
+
+@pytest.mark.parametrize("bad", [
+    _issue(summary="가" * 401), _issue(summary="  "), _issue(title_ko=""), _issue(title_ko="가" * 101),
+    _issue(category="연예"), _issue(basis="추측"), _issue(sources=[]), _issue(sources=["https://example.com/issue/rate"] * 4),
+    _issue(sources=["https://evil.example/x"]), _issue(sources=["https://example.com/news/nvda1"]),
+    _issue(sources=[["https://example.com/issue/rate"]]), _issue(sources="https://example.com/issue/rate"),
+    _issue(summary="지금 매수 추천할 만하다."), _issue(title_ko="제목\x07"), "글", None,
+])
+def test_bad_issue_is_reported(bad):
+    problems = validate_commentary(_with_issues([bad]), sample_raw())
+    assert any(p.startswith("issues") for p in problems), problems
+
+
+def test_missing_issue_field_is_reported_not_crashed():
+    for key in ("title_ko", "summary", "category", "basis", "sources"):
+        item = _issue()
+        del item[key]
+        assert any(p.startswith("issues") for p in validate_commentary(_with_issues([item]), sample_raw())), key
+
+
+def test_more_than_ten_issues_or_not_a_list_is_reported():
+    assert any("issues" in p for p in validate_commentary(_with_issues([_issue()] * 11), sample_raw()))
+    assert any("issues" in p for p in validate_commentary(_with_issues({"a": 1}), sample_raw()))
+
+
+@pytest.mark.parametrize("bad", [
+    [[], []], "없음", [[], [], "x"], [[], [], ["https://evil.example/x"]], [[], [], [3]],
+    [[], [], ["https://example.com/issue/rate"] * 4], [[], [], [], []],
+])
+def test_bad_headline_sources_reported(bad):
+    c = sample_commentary()
+    c["headline_sources"] = bad
+    assert any("headline_sources" in p for p in validate_commentary(c, sample_raw())), bad

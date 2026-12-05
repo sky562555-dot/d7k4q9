@@ -30,6 +30,7 @@ def _sources(raw: dict) -> list[tuple[str, str]]:
         out += [(item["url"], ticker) for item in raw["news"][ticker]]
     for group in (raw["us"]["rating_changes"], raw["kr"]["rating_changes"], raw["kr"]["disclosures"]):
         out += [(item["url"], item.get("ticker", "")) for item in group if item.get("url")]
+    out += [(item["url"], "") for item in raw.get("issues") or []]  # 맨 뒤: 앞 번호가 바뀌지 않게
     return out
 
 
@@ -100,6 +101,15 @@ def render(raw: dict) -> str:
     for e in us["earnings_upcoming"]:
         out.append(f"- 예정 {e['ticker']} {e['name']} {e['date']} EPS 예상 {e.get('eps_estimate')}")
     out += ["", "## 일정"] + [f"- {e['date']} {e['country']} {e['title']}" for e in raw["calendar"]]
+
+    out += ["", "## 이슈 후보 (번호, 언론사, 언어, 한국 시간, 제목)"]
+    candidates = raw.get("issues") or []
+    for item in candidates:
+        when = item.get("published", "")
+        stamp = f"{when[5:7]}/{when[8:10]} {when[11:16]}" if len(when) >= 16 else ""
+        out.append(f"- [{by_url[item['url']]}] {item.get('source', '')} · {item.get('lang', '')} · {stamp} · {item['title']}")
+    if not candidates:
+        out.append("이슈 후보 없음: draft.json의 issues는 빈 목록 []로 둔다.")
     return "\n".join(out) + "\n"
 
 
@@ -135,16 +145,35 @@ def build(day: Path) -> int:
         return 1
     ids = source_ids(raw)
     problems: list[str] = []
+
+    def expand(where: str, holder, key) -> None:
+        """holder[key]의 번호 목록을 주소로 바꾼다. 모양이 틀리면 그대로 두고 검사에 맡긴다."""
+        try:
+            refs = holder[key]
+        except (KeyError, IndexError, TypeError):
+            return
+        if not isinstance(refs, list) or any(not isinstance(r, str) for r in refs):
+            return
+        unknown = [r for r in refs if r not in ids]
+        if unknown:
+            problems.append(f"{where}: 없는 출처 번호 {unknown}")
+        else:
+            holder[key] = [ids[r] for r in refs]
+
     reasons = draft.get("reasons") if isinstance(draft, dict) else None
     if isinstance(reasons, dict):
         for ticker, reason in reasons.items():
-            if not isinstance(reason, dict) or not isinstance(reason.get("sources"), list):
-                continue
-            unknown = [s for s in reason["sources"] if s not in ids]
-            if unknown:
-                problems.append(f"reasons {ticker}: 없는 출처 번호 {unknown}")
-            else:
-                reason["sources"] = [ids[s] for s in reason["sources"]]
+            if isinstance(reason, dict):
+                expand(f"reasons {ticker}", reason, "sources")
+    issues = draft.get("issues") if isinstance(draft, dict) else None
+    if isinstance(issues, list):
+        for n, item in enumerate(issues, 1):
+            if isinstance(item, dict):
+                expand(f"issues {n}번", item, "sources")
+    lines = draft.get("headline_sources") if isinstance(draft, dict) else None
+    if isinstance(lines, list):
+        for n in range(len(lines)):
+            expand(f"headline_sources {n + 1}째 줄", lines, n)
     problems = problems or validate_commentary(draft, raw)
     if problems:
         print(f"문제 {len(problems)}건 (commentary.json은 만들지 않음):")

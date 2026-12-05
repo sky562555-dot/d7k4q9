@@ -16,6 +16,9 @@ SUMMARY_KEYS = ["us_summary", "kr_summary", "semis_summary", "institutions_summa
 BANNED = ["매수하세요", "매도하세요", "사세요", "파세요", "매수 추천", "매도 추천"]
 BANNED_RE = re.compile(r"(?<![가-힣])(매수|매도)[를은는도]?\s*(추천|권장|권유)|(?<![가-힣])(사야|팔아야)\s*(한다|합니다|됩니다|된다)")
 CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+ISSUE_CATEGORIES = ["정책·금리", "환율·원자재", "AI·반도체", "기업", "국내", "해외"]
+ISSUE_BASIS = ("본문", "제목")
+ISSUE_MAX, ISSUE_TITLE_MAX, ISSUE_SUMMARY_MAX, SOURCES_MAX = 10, 100, 400, 3
 
 
 def _is_number(value) -> bool:
@@ -149,8 +152,50 @@ def allowed_tickers(raw: dict) -> set[str]:
     return {s["ticker"] for s in stocks}
 
 
+def issue_urls(raw: dict) -> set[str]:
+    return {item["url"] for item in raw.get("issues") or []}
+
+
+def _url_list(value, low: int, allowed: set[str]) -> bool:
+    return (isinstance(value, list) and low <= len(value) <= SOURCES_MAX
+            and all(isinstance(u, str) and u in allowed for u in value))
+
+
+def _check_issues(c: dict, raw: dict, problems: list[str], texts: list[tuple[str, str]]) -> None:
+    """이슈와 3줄 요약의 근거. 두 항목 모두 없어도 된다(예전 형식)."""
+    if "issues" in c:
+        issues, urls = c["issues"], issue_urls(raw)
+        if not isinstance(issues, list) or len(issues) > ISSUE_MAX:
+            problems.append(f"issues: 목록이 아니거나 {ISSUE_MAX}건을 넘음")
+        else:
+            for n, item in enumerate(issues, 1):
+                where = f"issues {n}번"
+                if not isinstance(item, dict):
+                    problems.append(f"{where}: 항목 모양이 틀림")
+                    continue
+                title, text = item.get("title_ko"), item.get("summary")
+                if not isinstance(title, str) or not title.strip() or len(title) > ISSUE_TITLE_MAX:
+                    problems.append(f"{where}: title_ko는 1~{ISSUE_TITLE_MAX}자여야 함")
+                else:
+                    texts.append((where, title))
+                if not isinstance(text, str) or not text.strip() or len(text) > ISSUE_SUMMARY_MAX:
+                    problems.append(f"{where}: summary는 1~{ISSUE_SUMMARY_MAX}자여야 함")
+                else:
+                    texts.append((where, text))
+                if item.get("category") not in ISSUE_CATEGORIES:
+                    problems.append(f"{where}: category는 {ISSUE_CATEGORIES} 중 하나여야 함")
+                if item.get("basis") not in ISSUE_BASIS:
+                    problems.append(f"{where}: basis는 '본문' 또는 '제목'이어야 함")
+                if not _url_list(item.get("sources"), 1, urls):
+                    problems.append(f"{where}: sources는 이슈 후보에 있는 기사 1~{SOURCES_MAX}개여야 함")
+    if "headline_sources" in c:
+        lines, urls = c["headline_sources"], allowed_urls(raw)
+        if not isinstance(lines, list) or len(lines) != 3 or any(not _url_list(line, 0, urls) for line in lines):
+            problems.append(f"headline_sources: 3줄 각각 raw에 있는 기사 0~{SOURCES_MAX}개의 목록이어야 함")
+
+
 def allowed_urls(raw: dict) -> set[str]:
-    urls = {item["url"] for items in raw["news"].values() for item in items}
+    urls = {item["url"] for items in raw["news"].values() for item in items} | issue_urls(raw)
     for group in (raw["us"]["rating_changes"], raw["kr"]["rating_changes"], raw["kr"]["disclosures"]):
         urls |= {item["url"] for item in group if item.get("url")}
     return urls
@@ -202,6 +247,8 @@ def validate_commentary(c, raw: dict) -> list[str]:
                 problems.append(f"reasons {ticker}: raw에 없는 출처 주소 {len(unknown)}개")
             if not reason["sources"] and reason["text"] != NO_REASON:
                 problems.append(f"reasons {ticker}: 출처가 없으면 글은 '{NO_REASON}'이어야 함")
+
+    _check_issues(c, raw, problems, texts)
 
     for where, text in texts:
         for word in BANNED:
