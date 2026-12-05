@@ -54,9 +54,14 @@ def collect_issues(cfg: dict, now: datetime, fetch=fetch) -> list[dict]:
     per_feed, max_items = int(limits.get("per_feed", 12)), int(limits.get("max_items", 80))
     oldest = now - timedelta(hours=int(limits.get("hours", 24)))
     gathered: list[dict] = []
-    for name, url, lang in cfg.get("issue_feeds") or []:
+    for feed in cfg.get("issue_feeds") or []:
+        name = str(feed[0]) if feed else "?"
         try:
+            name, url, lang = feed[:3]
+            readable = not (len(feed) > 3 and feed[3] is False)   # 넷째 값 false: 본문을 열지 않는 곳
             items = parse_feed(fetch(url), name, lang)
+            for item in items:
+                item["readable"] = readable
         except Exception as exc:  # 피드 하나 때문에 수집 전체가 죽지 않게
             print(f"[issues] {name} 실패: {type(exc).__name__}")
             continue

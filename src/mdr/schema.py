@@ -161,6 +161,11 @@ def issue_urls(raw: dict) -> set[str]:
     return {item["url"] for item in raw.get("issues") or []}
 
 
+def unreadable_urls(raw: dict) -> set[str]:
+    """본문을 열지 않는 언론사의 기사. 표시가 없는 예전 자료는 읽을 수 있는 것으로 본다."""
+    return {item["url"] for item in raw.get("issues") or [] if item.get("readable") is False}
+
+
 def _url_list(value, low: int, allowed: set[str]) -> bool:
     return (isinstance(value, list) and low <= len(value) <= SOURCES_MAX
             and all(isinstance(u, str) and u in allowed for u in value) and len(set(value)) == len(value))
@@ -198,6 +203,8 @@ def _check_issues(c: dict, raw: dict, problems: list[str], texts: list[tuple[str
                     problems.append(f"{where}: basis는 '본문' 또는 '제목'이어야 함")
                 if not _url_list(item.get("sources"), 1, urls):
                     problems.append(f"{where}: sources는 이슈 후보에 있는 기사 1~{SOURCES_MAX}개여야 함")
+                elif item.get("basis") == "본문" and set(item["sources"]) <= unreadable_urls(raw):
+                    problems.append(f"{where}: 출처가 모두 본문을 열지 않는 곳인데 basis가 '본문'임('제목'이어야 함)")
     if "headline_sources" in c:
         lines, urls = c["headline_sources"], allowed_urls(raw)
         if not isinstance(lines, list) or len(lines) != 3 or any(not _url_list(line, 0, urls) for line in lines):

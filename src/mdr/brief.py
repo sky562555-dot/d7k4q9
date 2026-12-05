@@ -16,7 +16,7 @@ import json
 import sys
 from pathlib import Path
 
-from mdr.schema import issue_urls, validate_commentary, validate_raw
+from mdr.schema import issue_urls, unreadable_urls, validate_commentary, validate_raw
 
 FLAG_KO = {
     "top_gainer": "상승 상위", "top_loser": "하락 상위", "big_move": "±5% 이상",
@@ -108,7 +108,8 @@ def render(raw: dict) -> str:
     for item in candidates:
         when = item.get("published", "")
         stamp = f"{when[5:7]}/{when[8:10]} {when[11:16]}" if len(when) >= 16 else ""
-        out.append(f"- [{by_url[item['url']]}] {item.get('source', '')} · {item.get('lang', '')} · {stamp} · {item['title']}")
+        blocked = " · 본문 못 읽음" if item.get("readable") is False else ""
+        out.append(f"- [{by_url[item['url']]}] {item.get('source', '')} · {item.get('lang', '')} · {stamp}{blocked} · {item['title']}")
     if not candidates:
         out.append("이슈 후보 없음: draft.json의 issues는 빈 목록 []로 둔다.")
     return "\n".join(out) + "\n"
@@ -196,13 +197,15 @@ def urls(day: Path, refs: list[str]) -> int:
     if raw is None:
         print("raw.json이 없거나 깨졌음")
         return 2
-    ids, readable = source_ids(raw), issue_urls(raw)
+    ids, readable, blocked = source_ids(raw), issue_urls(raw), unreadable_urls(raw)
     ok = True
     for ref in refs:
         if ref not in ids:
             print(f"{ref} 없는 번호")
         elif ids[ref] not in readable:
             print(f"{ref} 이슈 후보가 아님(종목 기사는 열지 않는다)")
+        elif ids[ref] in blocked:
+            print(f"{ref} 본문을 열지 않는 곳(제목만 보고 쓰고 basis는 '제목')")
         else:
             print(f"{ref} {ids[ref]}")
             continue

@@ -44,6 +44,7 @@ Claude가 만들어 드립니다. 만들 때 이 저장소 연결(읽기·쓰기
 - 도구에 `WebFetch`가 들어 있어야 이슈 기사 본문을 읽습니다.
 - 클라우드 환경(Default)의 네트워크 접근 설정에 아래 언론사 도메인을 허용해야 합니다. 허용하지 않아도 보고서는 나가지만 이슈 요약이 모두 "제목 기준"이 됩니다.
   `www.hankyung.com`, `www.mk.co.kr`, `www.etnews.com`, `www.koreaherald.com`, `www.bbc.co.uk`, `www.bbc.com`, `www.investing.com`, `techcrunch.com`, `fortune.com`
+- 매일경제와 BBC는 허용 목록에 있어도 읽기 도구가 거부합니다(2026-12-05 시험). `config.yaml`에서 넷째 값 `false`로 표시해 제목과 링크만 싣습니다.
 - 이슈 후보를 가져오는 언론사 목록은 `config.yaml`의 `issue_feeds`입니다. robots.txt가 Claude-User를 막는 곳은 넣지 않습니다.
 
 ## 하루 흐름 (한국 시간)
