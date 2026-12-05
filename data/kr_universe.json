@@ -1,5 +1,5 @@
 {
- "session_date": "2026-12-03",
+ "session_date": "2026-12-04",
  "stocks": [
   {
    "ticker": "005930",
@@ -26,14 +26,14 @@
    "sector": "기타금융"
   },
   {
-   "ticker": "009150",
-   "name": "삼성전기",
+   "ticker": "373220",
+   "name": "LG에너지솔루션",
    "market": "KOSPI",
    "sector": "전기·전자"
   },
   {
-   "ticker": "373220",
-   "name": "LG에너지솔루션",
+   "ticker": "009150",
+   "name": "삼성전기",
    "market": "KOSPI",
    "sector": "전기·전자"
   },
@@ -74,26 +74,26 @@
    "sector": "유통"
   },
   {
-   "ticker": "034730",
-   "name": "SK",
-   "market": "KOSPI",
-   "sector": "기타금융"
-  },
-  {
    "ticker": "055550",
    "name": "신한지주",
    "market": "KOSPI",
    "sector": "기타금융"
   },
   {
-   "ticker": "012450",
-   "name": "한화에어로스페이스",
+   "ticker": "034730",
+   "name": "SK",
    "market": "KOSPI",
-   "sector": "운송장비·부품"
+   "sector": "기타금융"
   },
   {
    "ticker": "000270",
    "name": "기아",
+   "market": "KOSPI",
+   "sector": "운송장비·부품"
+  },
+  {
+   "ticker": "012450",
+   "name": "한화에어로스페이스",
    "market": "KOSPI",
    "sector": "운송장비·부품"
   },
@@ -104,16 +104,16 @@
    "sector": "전기·전자"
   },
   {
-   "ticker": "034020",
-   "name": "두산에너빌리티",
-   "market": "KOSPI",
-   "sector": "기계·장비"
-  },
-  {
    "ticker": "086790",
    "name": "하나금융지주",
    "market": "KOSPI",
    "sector": "기타금융"
+  },
+  {
+   "ticker": "034020",
+   "name": "두산에너빌리티",
+   "market": "KOSPI",
+   "sector": "기계·장비"
   },
   {
    "ticker": "012330",
@@ -134,6 +134,12 @@
    "sector": "IT 서비스"
   },
   {
+   "ticker": "000810",
+   "name": "삼성화재",
+   "market": "KOSPI",
+   "sector": "보험"
+  },
+  {
    "ticker": "066570",
    "name": "LG전자",
    "market": "KOSPI",
@@ -144,12 +150,6 @@
    "name": "LS ELECTRIC",
    "market": "KOSPI",
    "sector": "전기·전자"
-  },
-  {
-   "ticker": "000810",
-   "name": "삼성화재",
-   "market": "KOSPI",
-   "sector": "보험"
   },
   {
    "ticker": "316140",
@@ -164,28 +164,28 @@
    "sector": "기타금융"
   },
   {
-   "ticker": "298040",
-   "name": "효성중공업",
-   "market": "KOSPI",
-   "sector": "전기·전자"
-  },
-  {
    "ticker": "011200",
    "name": "HMM",
    "market": "KOSPI",
    "sector": "운송·창고"
   },
   {
-   "ticker": "267260",
-   "name": "HD현대일렉트릭",
-   "market": "KOSPI",
-   "sector": "전기·전자"
-  },
-  {
    "ticker": "005490",
    "name": "POSCO홀딩스",
    "market": "KOSPI",
    "sector": "금속"
+  },
+  {
+   "ticker": "298040",
+   "name": "효성중공업",
+   "market": "KOSPI",
+   "sector": "전기·전자"
+  },
+  {
+   "ticker": "267260",
+   "name": "HD현대일렉트릭",
+   "market": "KOSPI",
+   "sector": "전기·전자"
   },
   {
    "ticker": "010130",
@@ -200,28 +200,16 @@
    "sector": "IT 서비스"
   },
   {
-   "ticker": "009540",
-   "name": "HD한국조선해양",
-   "market": "KOSPI",
-   "sector": "기타금융"
-  },
-  {
-   "ticker": "180640",
-   "name": "한진칼",
-   "market": "KOSPI",
-   "sector": "기타금융"
-  },
-  {
    "ticker": "033780",
    "name": "KT&G",
    "market": "KOSPI",
    "sector": "음식료·담배"
   },
   {
-   "ticker": "042700",
-   "name": "한미반도체",
+   "ticker": "009540",
+   "name": "HD한국조선해양",
    "market": "KOSPI",
-   "sector": "기계·장비"
+   "sector": "기타금융"
   },
   {
    "ticker": "015760",
@@ -230,10 +218,10 @@
    "sector": "전기·가스"
   },
   {
-   "ticker": "003670",
-   "name": "포스코퓨처엠",
+   "ticker": "042700",
+   "name": "한미반도체",
    "market": "KOSPI",
-   "sector": "전기·전자"
+   "sector": "기계·장비"
   },
   {
    "ticker": "096770",
@@ -242,16 +230,16 @@
    "sector": "화학"
   },
   {
+   "ticker": "003670",
+   "name": "포스코퓨처엠",
+   "market": "KOSPI",
+   "sector": "전기·전자"
+  },
+  {
    "ticker": "051910",
    "name": "LG화학",
    "market": "KOSPI",
    "sector": "화학"
-  },
-  {
-   "ticker": "042660",
-   "name": "한화오션",
-   "market": "KOSPI",
-   "sector": "운송장비·부품"
   },
   {
    "ticker": "086280",
@@ -272,16 +260,28 @@
    "sector": "은행"
   },
   {
-   "ticker": "006800",
-   "name": "미래에셋증권",
+   "ticker": "042660",
+   "name": "한화오션",
    "market": "KOSPI",
-   "sector": "증권"
+   "sector": "운송장비·부품"
+  },
+  {
+   "ticker": "180640",
+   "name": "한진칼",
+   "market": "KOSPI",
+   "sector": "기타금융"
   },
   {
    "ticker": "003550",
    "name": "LG",
    "market": "KOSPI",
    "sector": "기타금융"
+  },
+  {
+   "ticker": "006800",
+   "name": "미래에셋증권",
+   "market": "KOSPI",
+   "sector": "증권"
   },
   {
    "ticker": "010140",
@@ -296,8 +296,14 @@
    "sector": "IT 서비스"
   },
   {
-   "ticker": "272210",
-   "name": "한화시스템",
+   "ticker": "028050",
+   "name": "삼성E&A",
+   "market": "KOSPI",
+   "sector": "일반서비스"
+  },
+  {
+   "ticker": "000990",
+   "name": "DB하이텍",
    "market": "KOSPI",
    "sector": "전기·전자"
   },
@@ -344,20 +350,14 @@
    "sector": "제약"
   },
   {
-   "ticker": "108490",
-   "name": "로보티즈",
-   "market": "KOSDAQ",
-   "sector": "기계·장비"
-  },
-  {
    "ticker": "058470",
    "name": "리노공업",
    "market": "KOSDAQ",
    "sector": "전기·전자"
   },
   {
-   "ticker": "039030",
-   "name": "이오테크닉스",
+   "ticker": "108490",
+   "name": "로보티즈",
    "market": "KOSDAQ",
    "sector": "기계·장비"
   },
@@ -366,6 +366,12 @@
    "name": "HLB",
    "market": "KOSDAQ",
    "sector": "제약"
+  },
+  {
+   "ticker": "039030",
+   "name": "이오테크닉스",
+   "market": "KOSDAQ",
+   "sector": "기계·장비"
   },
   {
    "ticker": "240810",
@@ -386,12 +392,6 @@
    "sector": "기계·장비"
   },
   {
-   "ticker": "095340",
-   "name": "ISC",
-   "market": "KOSDAQ",
-   "sector": "유통"
-  },
-  {
    "ticker": "310210",
    "name": "보로노이",
    "market": "KOSDAQ",
@@ -404,16 +404,16 @@
    "sector": "제약"
   },
   {
+   "ticker": "095340",
+   "name": "ISC",
+   "market": "KOSDAQ",
+   "sector": "유통"
+  },
+  {
    "ticker": "319660",
    "name": "피에스케이",
    "market": "KOSDAQ",
    "sector": "기계·장비"
-  },
-  {
-   "ticker": "298380",
-   "name": "에이비엘바이오",
-   "market": "KOSDAQ",
-   "sector": "제약"
   },
   {
    "ticker": "226950",
@@ -422,10 +422,10 @@
    "sector": "일반서비스"
   },
   {
-   "ticker": "141080",
-   "name": "리가켐바이오",
+   "ticker": "298380",
+   "name": "에이비엘바이오",
    "market": "KOSDAQ",
-   "sector": "일반서비스"
+   "sector": "제약"
   },
   {
    "ticker": "145020",
@@ -434,10 +434,10 @@
    "sector": "제약"
   },
   {
-   "ticker": "030530",
-   "name": "원익홀딩스",
+   "ticker": "141080",
+   "name": "리가켐바이오",
    "market": "KOSDAQ",
-   "sector": "화학"
+   "sector": "일반서비스"
   },
   {
    "ticker": "010170",
@@ -446,16 +446,10 @@
    "sector": "전기·전자"
   },
   {
-   "ticker": "087010",
-   "name": "펩트론",
+   "ticker": "030530",
+   "name": "원익홀딩스",
    "market": "KOSDAQ",
-   "sector": "제약"
-  },
-  {
-   "ticker": "437730",
-   "name": "삼현",
-   "market": "KOSDAQ",
-   "sector": "운송장비·부품"
+   "sector": "화학"
   },
   {
    "ticker": "041510",
@@ -464,10 +458,10 @@
    "sector": "오락·문화"
   },
   {
-   "ticker": "058610",
-   "name": "에스피지",
+   "ticker": "087010",
+   "name": "펩트론",
    "market": "KOSDAQ",
-   "sector": "전기·전자"
+   "sector": "제약"
   },
   {
    "ticker": "319400",
@@ -476,10 +470,22 @@
    "sector": "기계·장비"
   },
   {
-   "ticker": "178320",
-   "name": "서진시스템",
+   "ticker": "058610",
+   "name": "에스피지",
    "market": "KOSDAQ",
    "sector": "전기·전자"
+  },
+  {
+   "ticker": "437730",
+   "name": "삼현",
+   "market": "KOSDAQ",
+   "sector": "운송장비·부품"
+  },
+  {
+   "ticker": "263750",
+   "name": "펄어비스",
+   "market": "KOSDAQ",
+   "sector": "IT 서비스"
   },
   {
    "ticker": "064760",
@@ -494,34 +500,16 @@
    "sector": "화학"
   },
   {
-   "ticker": "257720",
-   "name": "실리콘투",
-   "market": "KOSDAQ",
-   "sector": "유통"
-  },
-  {
-   "ticker": "263750",
-   "name": "펄어비스",
-   "market": "KOSDAQ",
-   "sector": "IT 서비스"
-  },
-  {
-   "ticker": "080220",
-   "name": "제주반도체",
-   "market": "KOSDAQ",
-   "sector": "전기·전자"
-  },
-  {
-   "ticker": "084370",
-   "name": "유진테크",
-   "market": "KOSDAQ",
-   "sector": "기계·장비"
-  },
-  {
    "ticker": "347850",
    "name": "디앤디파마텍",
    "market": "KOSDAQ",
    "sector": "일반서비스"
+  },
+  {
+   "ticker": "257720",
+   "name": "실리콘투",
+   "market": "KOSDAQ",
+   "sector": "유통"
   },
   {
    "ticker": "140410",
@@ -530,14 +518,8 @@
    "sector": "일반서비스"
   },
   {
-   "ticker": "131290",
-   "name": "티에스이",
-   "market": "KOSDAQ",
-   "sector": "의료·정밀기기"
-  },
-  {
-   "ticker": "218410",
-   "name": "RFHIC",
+   "ticker": "178320",
+   "name": "서진시스템",
    "market": "KOSDAQ",
    "sector": "전기·전자"
   },
@@ -548,14 +530,20 @@
    "sector": "IT 서비스"
   },
   {
-   "ticker": "005290",
-   "name": "동진쎄미켐",
+   "ticker": "080220",
+   "name": "제주반도체",
    "market": "KOSDAQ",
-   "sector": "화학"
+   "sector": "전기·전자"
   },
   {
-   "ticker": "098460",
-   "name": "고영",
+   "ticker": "131290",
+   "name": "티에스이",
+   "market": "KOSDAQ",
+   "sector": "의료·정밀기기"
+  },
+  {
+   "ticker": "084370",
+   "name": "유진테크",
    "market": "KOSDAQ",
    "sector": "기계·장비"
   },
@@ -566,20 +554,26 @@
    "sector": "기계·장비"
   },
   {
+   "ticker": "005290",
+   "name": "동진쎄미켐",
+   "market": "KOSDAQ",
+   "sector": "화학"
+  },
+  {
    "ticker": "068760",
    "name": "셀트리온제약",
    "market": "KOSDAQ",
    "sector": "제약"
   },
   {
-   "ticker": "440110",
-   "name": "파두",
+   "ticker": "218410",
+   "name": "RFHIC",
    "market": "KOSDAQ",
    "sector": "전기·전자"
   },
   {
-   "ticker": "323280",
-   "name": "태성",
+   "ticker": "098460",
+   "name": "고영",
    "market": "KOSDAQ",
    "sector": "기계·장비"
   },
@@ -590,14 +584,26 @@
    "sector": "오락·문화"
   },
   {
+   "ticker": "440110",
+   "name": "파두",
+   "market": "KOSDAQ",
+   "sector": "전기·전자"
+  },
+  {
    "ticker": "237690",
    "name": "에스티팜",
    "market": "KOSDAQ",
    "sector": "제약"
   },
   {
-   "ticker": "043260",
-   "name": "성호전자",
+   "ticker": "078600",
+   "name": "대주전자재료",
+   "market": "KOSDAQ",
+   "sector": "전기·전자"
+  },
+  {
+   "ticker": "067310",
+   "name": "하나마이크론",
    "market": "KOSDAQ",
    "sector": "전기·전자"
   }
