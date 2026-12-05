@@ -73,6 +73,11 @@ PYTHONPATH=src python3 -m mdr.brief show $D
 - 근거가 없거나 제목이 그날 움직임과 상관없어 보이면 `text`는 정확히 `뚜렷한 이유 확인 안 됨`, `sources`는 `[]`. 짐작으로 지어내지 않는다.
 - 이유가 확실하지 않으면 "~로 보인다", "~영향으로 풀이된다"처럼 쓴다.
 
+**직접 쓴다**
+- 글은 종목마다 제목들을 읽고 직접 쓴다. 스크립트로 문장을 찍어 내지 않는다(예: 첫 기사 제목을 그대로 붙이기, 같은 틀에 종목 이름만 바꾸기).
+- `draft.json` 파일을 만드는 데 스크립트를 쓰는 것은 괜찮다. 문장 내용은 네가 쓴 것이어야 한다.
+- 종목이 많으면 나눠서 쓴다. 시간이 걸려도 된다.
+
 **말투와 금지**
 - 쉬운 한국어, "~했다" 체. 전문 용어는 처음 나올 때 한 번 풀어 쓴다.
 - 사라·팔라·추천·권유하는 말을 쓰지 않는다. 증권사 의견은 "투자의견을 올렸다/내렸다", "목표가를 올렸다/내렸다"로 쓴다.
@@ -94,7 +99,8 @@ PYTHONPATH=src python3 -m mdr.brief build $D
 
 ```bash
 git add data/$D/commentary.json
-git -c user.name="market-daily-writer" -c user.email="market-daily-writer@users.noreply.github.com" commit -m "commentary: $D"
+git config user.name Claude && git config user.email noreply@anthropic.com
+git commit -m "commentary: $D"
 git push origin HEAD:main
 ```
 
