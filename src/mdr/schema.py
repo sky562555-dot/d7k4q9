@@ -16,6 +16,11 @@ SUMMARY_KEYS = ["us_summary", "kr_summary", "semis_summary", "institutions_summa
 BANNED = ["매수하세요", "매도하세요", "사세요", "파세요", "매수 추천", "매도 추천"]
 BANNED_RE = re.compile(r"(?<![가-힣])(매수|매도)[를은는도]?\s*(추천|권장|권유)|(?<![가-힣])(사야|팔아야)\s*(한다|합니다|됩니다|된다)")
 CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+UNENCODABLE_RE = re.compile(r"[\ud800-\udfff]")          # 짝 없는 대리 문자: 파일·엑셀에 쓸 수 없다
+ONE_LINE_RE = re.compile(r"[\r\n\t\u2028\u2029\u202a-\u202e]")   # 제목 줄에 들어가면 메일 본문 모양을 바꾼다
+TOP_KEYS = {"date", "model", "headline", *SUMMARY_KEYS, "reasons", "headline_sources", "issues"}
+REASON_KEYS = {"text", "sources"}
+ISSUE_KEYS = {"title_ko", "summary", "category", "basis", "sources"}
 ISSUE_CATEGORIES = ["정책·금리", "환율·원자재", "AI·반도체", "기업", "국내", "해외"]
 ISSUE_BASIS = ("본문", "제목")
 ISSUE_MAX, ISSUE_TITLE_MAX, ISSUE_SUMMARY_MAX, SOURCES_MAX = 10, 100, 400, 3
@@ -158,10 +163,11 @@ def issue_urls(raw: dict) -> set[str]:
 
 def _url_list(value, low: int, allowed: set[str]) -> bool:
     return (isinstance(value, list) and low <= len(value) <= SOURCES_MAX
-            and all(isinstance(u, str) and u in allowed for u in value))
+            and all(isinstance(u, str) and u in allowed for u in value) and len(set(value)) == len(value))
 
 
-def _check_issues(c: dict, raw: dict, problems: list[str], texts: list[tuple[str, str]]) -> None:
+def _check_issues(c: dict, raw: dict, problems: list[str], texts: list[tuple[str, str]],
+                  one_line: list[tuple[str, str]]) -> None:
     """이슈와 3줄 요약의 근거. 두 항목 모두 없어도 된다(예전 형식)."""
     if "issues" in c:
         issues, urls = c["issues"], issue_urls(raw)
@@ -173,11 +179,15 @@ def _check_issues(c: dict, raw: dict, problems: list[str], texts: list[tuple[str
                 if not isinstance(item, dict):
                     problems.append(f"{where}: 항목 모양이 틀림")
                     continue
+                extra = sorted(set(item) - ISSUE_KEYS)
+                if extra:
+                    problems.append(f"{where}: 모르는 항목 {extra} (정해진 항목만 실을 수 있음)")
                 title, text = item.get("title_ko"), item.get("summary")
                 if not isinstance(title, str) or not title.strip() or len(title) > ISSUE_TITLE_MAX:
                     problems.append(f"{where}: title_ko는 1~{ISSUE_TITLE_MAX}자여야 함")
                 else:
                     texts.append((where, title))
+                    one_line.append((where, title))
                 if not isinstance(text, str) or not text.strip() or len(text) > ISSUE_SUMMARY_MAX:
                     problems.append(f"{where}: summary는 1~{ISSUE_SUMMARY_MAX}자여야 함")
                 else:
@@ -207,6 +217,11 @@ def validate_commentary(c, raw: dict) -> list[str]:
         return ["commentary: 객체가 아님"]
     problems: list[str] = []
     texts: list[tuple[str, str]] = []
+    one_line: list[tuple[str, str]] = []
+
+    extra = sorted(str(k) for k in set(c) - TOP_KEYS)
+    if extra:
+        problems.append(f"commentary: 모르는 항목 {extra} (정해진 항목만 실을 수 있음)")
 
     if c.get("date") != raw["date"]:
         problems.append(f"commentary: date가 {raw['date']}가 아님({c.get('date')!r})")
@@ -217,6 +232,7 @@ def validate_commentary(c, raw: dict) -> list[str]:
         problems.append("commentary: headline은 비어 있지 않은 글 3개여야 함")
     else:
         texts += [("headline", h) for h in headline]
+        one_line += [("headline", h) for h in headline]
 
     for key in SUMMARY_KEYS:
         if not isinstance(c.get(key), str):
@@ -242,13 +258,20 @@ def validate_commentary(c, raw: dict) -> list[str]:
                 problems.append(f"reasons {ticker}: text·sources 모양이 틀림")
                 continue
             texts.append((f"reasons {ticker}", reason["text"]))
+            extra = sorted(set(reason) - REASON_KEYS)
+            if extra:
+                problems.append(f"reasons {ticker}: 모르는 항목 {extra} (정해진 항목만 실을 수 있음)")
             unknown = [u for u in reason["sources"] if u not in urls]
             if unknown:
                 problems.append(f"reasons {ticker}: raw에 없는 출처 주소 {len(unknown)}개")
             if not reason["sources"] and reason["text"] != NO_REASON:
                 problems.append(f"reasons {ticker}: 출처가 없으면 글은 '{NO_REASON}'이어야 함")
 
-    _check_issues(c, raw, problems, texts)
+    _check_issues(c, raw, problems, texts, one_line)
+
+    for where, text in one_line:
+        if ONE_LINE_RE.search(text):
+            problems.append(f"{where}: 한 줄이어야 함(줄바꿈·탭·방향 표시 문자가 들어 있음)")
 
     for where, text in texts:
         for word in BANNED:
@@ -259,4 +282,6 @@ def validate_commentary(c, raw: dict) -> list[str]:
             problems.append(f"{where}: 금지 문구 '{found.group(0)}'")
         if CONTROL_RE.search(text):
             problems.append(f"{where}: 제어 문자가 들어 있음")
+        if UNENCODABLE_RE.search(text):
+            problems.append(f"{where}: 쓸 수 없는 글자(깨진 문자)가 들어 있음")
     return problems
