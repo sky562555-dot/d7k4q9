@@ -1,10 +1,6 @@
 name: spike
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - tools/spike.py
-      - .github/workflows/spike.yml
 permissions:
   contents: write
 concurrency:
@@ -21,6 +17,9 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python tools/spike.py | tee SPIKE_RESULT.txt
+        env:
+          KRX_ID: ${{ secrets.KRX_ID }}
+          KRX_PW: ${{ secrets.KRX_PW }}
       - name: 결과 저장
         run: |
           git config user.name "github-actions[bot]"

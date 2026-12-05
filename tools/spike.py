@@ -17,18 +17,26 @@ def report(name: str, fn) -> None:
 
 
 def spike_pykrx() -> str:
+    """mdr.kr 이 쓰는 두 호출의 실제 모양을 확인한다(KRX_ID/KRX_PW 필요)."""
+    import os
+
     from pykrx import stock
 
+    if not os.environ.get("KRX_ID") or not os.environ.get("KRX_PW"):
+        raise RuntimeError("KRX_ID/KRX_PW 비밀값이 없음")
     day = date.today()
     for _ in range(10):
         day -= timedelta(days=1)
-        df = stock.get_market_cap(day.strftime("%Y%m%d"), market="KOSPI")
-        if len(df) and float(df["시가총액"].sum()) > 0:
-            flows = stock.get_market_net_purchases_of_equities(
-                day.strftime("%Y%m%d"), day.strftime("%Y%m%d"), "KOSPI", "외국인"
-            )
-            return f"{day} KOSPI rows={len(df)} flows_rows={len(flows)}"
-    raise RuntimeError("최근 10일 동안 시가총액 자료가 비어 있음")
+        ymd = day.strftime("%Y%m%d")
+        try:
+            cls = stock.get_market_sector_classifications(ymd, market="KOSPI")
+        except Exception:
+            continue
+        if len(cls) and "시가총액" in cls.columns and float(cls["시가총액"].sum()) > 0:
+            flows = stock.get_market_net_purchases_of_equities(ymd, ymd, "KOSPI", "외국인")
+            return (f"{day} classifications rows={len(cls)} cols={list(cls.columns)} "
+                    f"index0={cls.index[0]!r} | flows rows={len(flows)} cols={list(flows.columns)}")
+    raise RuntimeError("최근 10일 동안 종목 자료가 비어 있음")
 
 
 def spike_yfinance() -> str:
