@@ -38,6 +38,9 @@ def build_report_message(report: dict, xlsx: Path, sender: str, dashboard_url: s
     c = report["commentary"]
     lines = [f"시장 일일 보고서 {day}", "", "■ 오늘의 3줄 요약"]
     lines += [f"{i}. {text}" for i, text in enumerate(c["headline"], 1)]
+    issues = c.get("issues") or []
+    if issues:
+        lines += ["", "■ 오늘의 이슈"] + [f"- [{i['category']}] {i['title_ko']}" for i in issues]
     lines += ["", "■ 시장 온도"]
     for t in report["temperature"]:
         lines.append(f"- {t['name']}: {_fmt(t['value'])} ({_fmt(t['change_pct'], sign=True)}%)")

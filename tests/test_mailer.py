@@ -117,3 +117,18 @@ def test_send_returns_number_refused(monkeypatch, capsys):
     monkeypatch.setattr(mailer.smtplib, "SMTP_SSL", Partial)
     assert mailer.send(EmailMessage(), ["a@x.com", "b@x.com"], "me@x.com", "pw") == 1
     assert "@" not in capsys.readouterr().out
+
+
+def test_report_mail_lists_todays_issues(xlsx):
+    body = build_report_message(REPORT, xlsx, "me@x.com", URL).get_body(preferencelist=("plain",)).get_content()
+    assert "■ 오늘의 이슈" in body and "- [AI·반도체] 미국, 반도체 수출 규정 강화" in body
+    assert body.index("■ 오늘의 3줄 요약") < body.index("■ 오늘의 이슈") < body.index("■ 시장 온도")
+    assert "https://example.com/issue/chips" not in body      # 주소는 대시보드에서
+
+
+def test_report_mail_without_issues_has_no_issue_section(xlsx):
+    for mutate in (lambda c: c.pop("issues"), lambda c: c.update(issues=[])):
+        c = sample_commentary()
+        mutate(c)
+        msg = build_report_message(build_report(sample_raw(), c), xlsx, "me@x.com", URL)
+        assert "오늘의 이슈" not in msg.get_body(preferencelist=("plain",)).get_content()

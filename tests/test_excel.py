@@ -5,7 +5,7 @@ from helpers import sample_commentary, sample_raw
 from mdr.excel import build_workbook
 from mdr.merge import build_report
 
-SHEETS = ["요약", "미국 급등락", "한국 급등락", "수급", "실적", "목표가 변경", "공시", "일정"]
+SHEETS = ["요약", "이슈", "미국 급등락", "한국 급등락", "수급", "실적", "목표가 변경", "공시", "일정"]
 
 
 @pytest.fixture
@@ -80,3 +80,30 @@ def test_control_characters_do_not_break_the_workbook(tmp_path):
     rep["commentary"]["us_summary"] = "상승\x0b마감"
     wb = load_workbook(build_workbook(rep, tmp_path / "c.xlsx"))
     assert any(c.value == "상승마감" for row in wb["요약"].iter_rows() for c in row)
+
+
+def test_issue_sheet_rows_and_link(wb):
+    ws = wb["이슈"]
+    assert [c.value for c in ws[1]] == ["분류", "제목", "요약", "기준", "언론사", "출처"]
+    assert [c.value for c in ws[2]][:5] == ["AI·반도체", "미국, 반도체 수출 규정 강화",
+                                           "미국 정부가 반도체 수출 규정을 더 조였다. 장비 업체에 영향이 있을 수 있다.", "본문", "Example Wire"]
+    assert ws.cell(2, 6).hyperlink.target == "https://example.com/issue/chips"
+
+
+def test_issue_sheet_without_issues_says_none(tmp_path):
+    for c in (sample_commentary(), sample_commentary()):
+        pass
+    old = sample_commentary()
+    del old["issues"], old["headline_sources"]
+    empty = sample_commentary()
+    empty["issues"] = []
+    for n, c in enumerate((old, empty)):
+        wb = load_workbook(build_workbook(build_report(sample_raw(), c), tmp_path / f"{n}.xlsx"))
+        assert wb["이슈"].cell(2, 1).value == "해당 없음"
+
+
+def test_formula_like_issue_text_is_not_a_formula(tmp_path):
+    c = sample_commentary()
+    c["issues"][0]["title_ko"] = "=HYPERLINK(1)"
+    ws = load_workbook(build_workbook(build_report(sample_raw(), c), tmp_path / "i.xlsx"))["이슈"]
+    assert ws.cell(2, 2).data_type == "s" and ws.cell(2, 2).value == "=HYPERLINK(1)"

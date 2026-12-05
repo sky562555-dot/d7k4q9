@@ -106,6 +106,19 @@ def _summary(ws, report: dict) -> None:
     _put(ws, row, 1, DISCLAIMER)
 
 
+def _issues(ws, report: dict) -> None:
+    publisher = {i["url"]: i.get("source", "") for i in report.get("issues") or []}
+    rows, links = [], {}
+    for r, item in enumerate(report["commentary"].get("issues") or [], 2):
+        first = item["sources"][0]
+        rows.append([item["category"], item["title_ko"], item["summary"], item["basis"], publisher.get(first, ""), first])
+        links[(r, 6)] = first
+    _table(ws, ["분류", "제목", "요약", "기준", "언론사", "출처"], rows, links, "해당 없음", [12, 40, 80, 8, 16, 40])
+    for row in ws.iter_rows(min_row=2, min_col=2, max_col=3):
+        for cell in row:
+            cell.alignment = Alignment(wrap_text=True, vertical="top")
+
+
 def build_workbook(report: dict, out: Path) -> Path:
     reasons = report["commentary"].get("reasons") or {}
     us, kr = report["us"], report["kr"]
@@ -114,6 +127,7 @@ def build_workbook(report: dict, out: Path) -> Path:
     ws = wb.active
     ws.title = "요약"
     _summary(ws, report)
+    _issues(wb.create_sheet("이슈"), report)
 
     _movers(wb.create_sheet("미국 급등락"), us, reasons)
     _movers(wb.create_sheet("한국 급등락"), kr, reasons)
