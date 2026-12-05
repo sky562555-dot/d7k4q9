@@ -36,6 +36,7 @@
     </section>
 
     <div class="tabs" role="tablist" aria-label="보고서 구역">
+      <button type="button" role="tab" data-tab="issue" id="tab-issue" aria-selected="false" hidden>이슈</button>
       <button type="button" role="tab" data-tab="us" aria-selected="true">미국</button>
       <button type="button" role="tab" data-tab="kr" aria-selected="false">한국</button>
       <button type="button" role="tab" data-tab="semis" aria-selected="false">반도체</button>
@@ -43,6 +44,7 @@
       <button type="button" role="tab" data-tab="cal" aria-selected="false">일정</button>
     </div>
 
+    <div id="panel-issue" class="panel" role="tabpanel" hidden></div>
     <div id="panel-us" class="panel" role="tabpanel"></div>
     <div id="panel-kr" class="panel" role="tabpanel" hidden></div>
     <div id="panel-semis" class="panel" role="tabpanel" hidden></div>
@@ -53,8 +55,15 @@
 
 <footer class="wrap foot">
   <p>투자 판단은 본인 책임이며, 이 자료는 정보 제공용입니다.</p>
-  <p>숫자는 공개 시세 자료에서 자동으로 모았고, 설명 글은 AI가 기사 제목을 바탕으로 썼습니다. 출처 링크로 직접 확인하세요.</p>
+  <p>숫자는 공개 시세 자료에서 자동으로 모았고, 종목 설명은 AI가 기사 제목을 바탕으로 썼습니다. 이슈 요약은 AI가 기사 본문을 읽고(읽지 못한 기사는 제목만 보고) 직접 쓴 글이며 기사 원문이 아닙니다. 출처 링크로 직접 확인하세요.</p>
 </footer>
+
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <button id="modal-close" type="button" class="x" aria-label="닫기">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</dialog>
 <script src="app.js"></script>
 </body>
 </html>

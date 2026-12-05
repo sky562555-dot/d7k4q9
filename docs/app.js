@@ -220,13 +220,117 @@ function renderCal(panel, r) {
   if (!any) panel.appendChild(el("p", "empty", "등록된 일정이 없습니다."));
 }
 
+/* ---- 이슈 탭과 기사 창 ---- */
+const STAMP_RE = /^\d{4}-(\d{2})-(\d{2})T(\d{2}:\d{2})/;
+function stamp(iso) {
+  const m = typeof iso === "string" ? STAMP_RE.exec(iso) : null;
+  return m ? `${Number(m[1])}/${Number(m[2])} ${m[3]}` : "";
+}
+function sourceIndex(r) {
+  const idx = new Map();
+  (r.issues || []).forEach((i) => idx.set(i.url, i));
+  Object.values(r.news || {}).forEach((list) => (list || []).forEach((n) => { if (!idx.has(n.url)) idx.set(n.url, n); }));
+  r.us.rating_changes.concat(r.kr.rating_changes).forEach((x) => {
+    if (x.url && !idx.has(x.url)) idx.set(x.url, { title: `${x.name} 투자의견 · 목표가 변경`, source: x.firm || "" });
+  });
+  (r.kr.disclosures || []).forEach((d) => { if (!idx.has(d.url)) idx.set(d.url, { title: `${d.name} 공시: ${d.title}`, source: "전자공시" }); });
+  return idx;
+}
+function sourceList(urls, idx) {
+  const ul = el("ul", "srclist");
+  urls.forEach((u) => {
+    const meta = idx.get(u) || {};
+    const li = el("li");
+    li.appendChild(el("div", "st", meta.title || host(u)));
+    const line = el("div", "sm", [meta.source || host(u), stamp(meta.published)].filter(Boolean).join(" · ") + " · ");
+    line.appendChild(link(u, "원문 보기"));
+    li.appendChild(line);
+    ul.appendChild(li);
+  });
+  return ul;
+}
+function issueBody(issue, idx, heading) {
+  const box = el("div", "issue");
+  box.appendChild(el(heading, null, issue.title_ko));
+  const tags = el("div", "tags");
+  tags.appendChild(el("span", "tag", issue.category));
+  tags.appendChild(el("span", "tag", issue.basis === "본문" ? "본문을 읽고 요약" : "제목 기준 (본문을 읽지 못함)"));
+  box.appendChild(tags);
+  box.appendChild(el("p", "isum", issue.summary));
+  return box;
+}
+function openModal(fill) {
+  const body = $("modal-body");
+  body.replaceChildren();
+  fill(body);
+  const modal = $("modal");
+  if (typeof modal.showModal === "function") { if (!modal.open) modal.showModal(); } else modal.setAttribute("open", "");
+  body.scrollTop = 0;
+}
+function closeModal() {
+  const modal = $("modal");
+  if (typeof modal.close === "function" && modal.open) modal.close(); else modal.removeAttribute("open");
+}
+function openIssue(issue, idx) {
+  openModal((body) => {
+    const box = issueBody(issue, idx, "h2");
+    box.firstChild.id = "modal-title";
+    body.appendChild(box);
+    body.appendChild(el("h3", null, `출처 ${issue.sources.length}건`));
+    body.appendChild(sourceList(issue.sources, idx));
+    body.appendChild(el("p", "note", "요약은 AI가 직접 쓴 글이며 기사 원문이 아닙니다."));
+  });
+}
+function openHeadline(text, urls, r, idx) {
+  openModal((body) => {
+    const title = el("h2", null, text);
+    title.id = "modal-title";
+    body.appendChild(title);
+    const related = (r.commentary.issues || []).filter((i) => i.sources.some((u) => urls.includes(u)));
+    related.forEach((issue) => body.appendChild(issueBody(issue, idx, "h3")));
+    body.appendChild(el("h3", null, `근거 기사 ${urls.length}건`));
+    body.appendChild(sourceList(urls, idx));
+  });
+}
+function renderIssues(panel, r, idx) {
+  const grid = el("div", "cards");
+  (r.commentary.issues || []).forEach((issue) => {
+    const card = el("button", "card");
+    card.type = "button";
+    const tags = el("div", "tags");
+    tags.appendChild(el("span", "tag", issue.category));
+    if (issue.basis !== "본문") tags.appendChild(el("span", "tag", "제목 기준"));
+    card.appendChild(tags);
+    card.appendChild(el("div", "ct", issue.title_ko));
+    card.appendChild(el("div", "cs", issue.summary));
+    const names = [...new Set(issue.sources.map((u) => (idx.get(u) || {}).source || host(u)))];
+    card.appendChild(el("div", "cm", names.join(" · ")));
+    card.addEventListener("click", () => openIssue(issue, idx));
+    grid.appendChild(card);
+  });
+  panel.appendChild(grid);
+}
+
+let firstRender = true;
 function render(r) {
   document.title = `시장 일일 보고서 ${r.date}`;
   $("basis").textContent =
     `미국 장 ${r.us.session_date}${r.us.closed ? "(휴장)" : ""} · 한국 장 ${r.kr.session_date || "-"}${r.kr.closed ? "(휴장)" : ""} 기준`;
   const head = $("headline");
   head.replaceChildren();
-  r.commentary.headline.forEach((t) => head.appendChild(el("li", null, t)));
+  const idx = sourceIndex(r);
+  const lineSources = r.commentary.headline_sources || [];
+  r.commentary.headline.forEach((t, i) => {
+    const urls = Array.isArray(lineSources[i]) ? lineSources[i] : [];
+    if (!urls.length) { head.appendChild(el("li", null, t)); return; }
+    const li = el("li");
+    const btn = el("button", "hl", t);
+    btn.type = "button";
+    btn.appendChild(el("span", "tag", `근거 ${urls.length}건`));
+    btn.addEventListener("click", () => openHeadline(t, urls, r, idx));
+    li.appendChild(btn);
+    head.appendChild(li);
+  });
   const temps = $("temperature");
   temps.replaceChildren();
   r.temperature.forEach((t) => {
@@ -245,6 +349,15 @@ function render(r) {
     panel.replaceChildren();
     renderers[key](panel, r);
   });
+  // 이슈가 없는 보고서(예전 형식 포함)는 이슈 탭을 숨긴다
+  closeModal();
+  const hasIssues = (r.commentary.issues || []).length > 0;
+  $("panel-issue").replaceChildren();
+  if (hasIssues) renderIssues($("panel-issue"), r, idx);
+  $("tab-issue").hidden = !hasIssues;
+  const onIssue = $("tab-issue").getAttribute("aria-selected") === "true";
+  if (firstRender || (onIssue && !hasIssues)) showTab(hasIssues ? "issue" : "us");
+  firstRender = false;
   $("report").hidden = false;
   $("status").hidden = true;
 }
@@ -303,6 +416,8 @@ async function start() {
   $("prev").addEventListener("click", () => load(dates[dates.indexOf(sel.value) + 1], true));
   $("next").addEventListener("click", () => load(dates[dates.indexOf(sel.value) - 1], true));
   document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
+  $("modal-close").addEventListener("click", closeModal);
+  $("modal").addEventListener("click", (e) => { if (e.target === $("modal")) closeModal(); });   // 바깥(어두운 곳) 클릭
   window.addEventListener("popstate", () => load(current(), false));
   load(current(), false);
 }

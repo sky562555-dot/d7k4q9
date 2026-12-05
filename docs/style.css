@@ -67,6 +67,35 @@ details ul { margin: 4px 0 0; padding-left: 16px; }
 .flows { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
 .foot { color: var(--sub); font-size: 12px; padding-top: 8px; padding-bottom: 32px; }
 .foot p { margin: 4px 0; }
+.headline button.hl {
+  font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0;
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px;
+}
+.headline button.hl:hover { text-decoration-color: var(--down); }
+.headline button.hl .tag { margin-left: 8px; font-weight: 400; vertical-align: middle; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.card {
+  font: inherit; color: inherit; text-align: left; background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px;
+}
+.card:hover { border-color: var(--down); }
+.card .ct { font-weight: 700; font-size: 15px; }
+.card .cs { color: var(--sub); font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card .cm { color: var(--sub); font-size: 12px; margin-top: auto; }
+dialog#modal { border: 0; padding: 0; border-radius: 14px; width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 48px); color: var(--ink); background: var(--card); }
+dialog#modal::backdrop { background: rgba(16, 24, 40, .5); }
+.modal-box { position: relative; padding: 20px; max-height: calc(100vh - 48px); overflow-y: auto; }
+.modal-box .x { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--sub); font-size: 14px; }
+#modal-body h2 { font-size: 18px; margin: 0 40px 8px 0; }
+#modal-body h3 { margin: 18px 0 6px; }
+#modal-body .issue + .issue { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+#modal-body .issue h3 { color: var(--ink); font-size: 15px; margin-top: 0; }
+.isum { margin: 8px 0 0; font-size: 15px; line-height: 1.7; }
+.srclist { list-style: none; margin: 0; padding: 0; }
+.srclist li { padding: 8px 0; border-top: 1px solid var(--line); }
+.srclist .st { font-size: 14px; }
+.srclist .sm { font-size: 12px; color: var(--sub); }
+.note { color: var(--sub); font-size: 12px; margin: 12px 0 0; }
 @media (max-width: 480px) {
   body { font-size: 14px; }
   section, .panel { padding: 12px; }

@@ -131,16 +131,50 @@
  },
  "kr": {
   "session_date": "2025-12-30",
-  "closed": true,
-  "sectors": [],
-  "movers": [],
+  "closed": false,
+  "sectors": [
+   {
+    "name": "전기전자",
+    "change_pct": 2.1
+   }
+  ],
+  "movers": [
+   {
+    "ticker": "005930",
+    "name": "삼성전자",
+    "market": "KOSPI",
+    "sector": "전기전자",
+    "close": 71000.0,
+    "change_pct": 5.2,
+    "volume": 1000,
+    "volume_ratio": 1.2,
+    "flags": [
+     "top_gainer",
+     "big_move"
+    ]
+   }
+  ],
   "flows": {
-   "foreign_buy": [],
+   "foreign_buy": [
+    {
+     "ticker": "005930",
+     "name": "삼성전자",
+     "net_value": 120000000000
+    }
+   ],
    "foreign_sell": [],
    "inst_buy": [],
    "inst_sell": []
   },
-  "disclosures": [],
+  "disclosures": [
+   {
+    "ticker": "005930",
+    "name": "삼성전자",
+    "title": "자기주식취득결정",
+    "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251230000001",
+    "filed_at": "2025-12-30"
+   }
+  ],
   "rating_changes": []
  },
  "semis": {
@@ -214,6 +248,22 @@
    }
   ]
  },
+ "issues": [
+  {
+   "title": "한은, 기준금리 동결",
+   "url": "https://example.com/issue/rate",
+   "source": "예시경제",
+   "lang": "ko",
+   "published": "2026-01-01T05:30:00+09:00"
+  },
+  {
+   "title": "Chip export rules tightened",
+   "url": "https://example.com/issue/chips",
+   "source": "Example Wire",
+   "lang": "en",
+   "published": "2026-01-01T03:10:00+09:00"
+  }
+ ],
  "commentary": {
   "date": "2026-01-01",
   "model": "claude-sonnet-5-5",
@@ -223,7 +273,7 @@
    "이번 주 고용 보고서 대기"
   ],
   "us_summary": "기술 섹터가 상승을 이끌었다.",
-  "kr_summary": "",
+  "kr_summary": "전기전자 업종이 올랐다.",
   "semis_summary": "반도체 지수가 올랐다.",
   "institutions_summary": "Example Securities가 Nvidia 의견을 올렸다.",
   "reasons": {
@@ -237,7 +287,43 @@
    "XYZ": {
     "text": "뚜렷한 이유 확인 안 됨",
     "sources": []
+   },
+   "005930": {
+    "text": "자사주 매입 결정이 전해졌다.",
+    "sources": [
+     "https://example.com/news/sec1"
+    ]
    }
-  }
+  },
+  "headline_sources": [
+   [
+    "https://example.com/news/nvda1"
+   ],
+   [
+    "https://example.com/issue/chips"
+   ],
+   []
+  ],
+  "issues": [
+   {
+    "title_ko": "미국, 반도체 수출 규정 강화",
+    "summary": "미국 정부가 반도체 수출 규정을 더 조였다. 장비 업체에 영향이 있을 수 있다.",
+    "category": "AI·반도체",
+    "basis": "본문",
+    "sources": [
+     "https://example.com/issue/chips"
+    ]
+   },
+   {
+    "title_ko": "한은, 기준금리 동결 <script>alert(1)</script>",
+    "summary": "한국은행이 기준금리를 그대로 뒀다. 환율과 가계 빚 부담을 함께 본 결정으로 풀이된다.",
+    "category": "정책·금리",
+    "basis": "제목",
+    "sources": [
+     "https://example.com/issue/rate",
+     "https://example.com/issue/chips"
+    ]
+   }
+  ]
  }
 }

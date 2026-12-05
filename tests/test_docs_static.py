@@ -43,3 +43,27 @@ def test_index_lists_only_existing_reports():
         rep = json.loads((DOCS / "data" / d / "report.json").read_text(encoding="utf-8"))
         assert rep["date"] == d
         _check(rep)
+
+
+def test_issue_tab_comes_first_and_modal_exists():
+    html = (DOCS / "index.html").read_text(encoding="utf-8")
+    assert 'id="panel-issue"' in html and '<dialog id="modal"' in html
+    assert html.index('data-tab="issue"') < html.index('data-tab="us"')
+
+
+def test_app_renders_issues_and_headline_sources_from_report_only():
+    js = (DOCS / "app.js").read_text(encoding="utf-8")
+    for needed in ("headline_sources", "title_ko", "showModal", "원문 보기", "제목 기준"):
+        assert needed in js, needed
+    assert js.count("fetch(") == 1 and "getJSON(`data/" in js          # 기사 사이트에 직접 요청하지 않는다
+
+
+def test_sample_report_has_issues_in_new_format():
+    rep = json.loads((Path(__file__).parent / "fixtures" / "report_sample.json").read_text(encoding="utf-8"))
+    assert len(rep["commentary"]["issues"]) == 2 and len(rep["commentary"]["headline_sources"]) == 3
+    assert any("<script>" in i["title_ko"] for i in rep["commentary"]["issues"])   # 화면에 글자 그대로 보여야 한다
+
+
+def test_footer_says_how_text_was_written():
+    html = (DOCS / "index.html").read_text(encoding="utf-8")
+    assert "이슈 요약은" in html and "본문" in html
